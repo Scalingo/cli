@@ -20,7 +20,7 @@ var (
 		Aliases:  []string{"orgs"},
 		Category: "Global",
 		Flags: []cli.Flag{
-			&cli.StringFlag{Name: "format", Value: string(renderer.FormatTable), Usage: "[" + string(renderer.FormatJSON) + "|" + string(renderer.FormatTable) + "]"},
+			renderer.FlagFormat,
 		},
 		Usage: "List your organizations",
 		Description: CommandDescription{
