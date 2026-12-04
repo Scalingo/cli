@@ -19,7 +19,10 @@ var (
 		Name:     "organizations",
 		Aliases:  []string{"orgs"},
 		Category: "Global",
-		Usage:    "List your organizations",
+		Flags: []cli.Flag{
+			renderer.FlagFormat,
+		},
+		Usage: "List your organizations",
 		Description: CommandDescription{
 			Description: "List the organizations you are a member of, with your role in each of them",
 			Examples:    []string{"scalingo organizations", "scalingo organizations --format json"},

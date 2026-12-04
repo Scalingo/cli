@@ -8,14 +8,14 @@ import (
 
 	"github.com/Scalingo/cli/cmd/autocomplete"
 	"github.com/Scalingo/cli/detect"
+	"github.com/Scalingo/cli/internal/boundaries/out/renderer"
+	rendererjson "github.com/Scalingo/cli/internal/boundaries/out/renderer/json"
+	renderertable "github.com/Scalingo/cli/internal/boundaries/out/renderer/table"
 	"github.com/Scalingo/cli/privatenetworks"
+	"github.com/Scalingo/go-scalingo/v11"
+	"github.com/Scalingo/go-utils/errors/v3"
 	"github.com/Scalingo/go-utils/logger"
 	"github.com/Scalingo/go-utils/pagination"
-)
-
-const (
-	outputFormatJSON  = "json"
-	outputFormatTable = "table"
 )
 
 var (
@@ -23,11 +23,7 @@ var (
 		Name:     "private-networks-domain-names",
 		Category: "Private Networks",
 		Flags: []cli.Flag{&appFlag,
-			&cli.StringFlag{
-				Name:  "format",
-				Value: outputFormatTable,
-				Usage: "[" + outputFormatJSON + "|" + outputFormatTable + "]",
-			},
+			renderer.FlagFormat,
 			&cli.IntFlag{
 				Name:  "page",
 				Value: 1,
@@ -65,7 +61,18 @@ var (
 
 			currentApp := detect.CurrentApp(ctx, c)
 
-			err := privatenetworks.List(ctx, currentApp, formatStr, pagination.NewRequest(page, perPage))
+			format := renderer.Format(formatStr)
+			var domainsRenderer renderer.Renderer[pagination.Paginated[[]scalingo.PrivateNetworkDomain]]
+			switch format {
+			case renderer.FormatTable:
+				domainsRenderer = renderertable.NewPrivateNetworkDomainsList()
+			case renderer.FormatJSON:
+				domainsRenderer = rendererjson.NewPrivateNetworkDomainsList()
+			default:
+				errorQuitWithHelpMessage(ctx, errors.Newf(ctx, "invalid format '%v'", format), c, "private-networks-domain-names")
+			}
+
+			err := privatenetworks.List(ctx, domainsRenderer, currentApp, pagination.NewRequest(page, perPage))
 			if err != nil {
 				errorQuit(ctx, err)
 			}

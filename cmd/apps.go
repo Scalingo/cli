@@ -15,7 +15,6 @@ import (
 	renderertable "github.com/Scalingo/cli/internal/boundaries/out/renderer/table"
 	"github.com/Scalingo/cli/io"
 	"github.com/Scalingo/cli/utils"
-	"github.com/Scalingo/go-scalingo/v11"
 	"github.com/Scalingo/go-utils/errors/v3"
 )
 
@@ -26,6 +25,7 @@ var (
 		Description: "List your apps and give some details about them",
 		Flags: []cli.Flag{
 			&cli.StringFlag{Name: "project", Usage: "Filter apps by project. The filter uses the format <ownerUsername>/<projectName>"},
+			renderer.FlagFormat,
 		},
 		Usage: "List your apps",
 		Action: func(ctx context.Context, c *cli.Command) error {
@@ -39,7 +39,7 @@ var (
 				}
 			}
 
-			var appsRenderer renderer.Renderer[[]*scalingo.App]
+			var appsRenderer renderer.Renderer[[]apps.ListedApp]
 			switch format {
 			case renderer.FormatTable:
 				currentUser, err := config.C.CurrentUser(ctx)
