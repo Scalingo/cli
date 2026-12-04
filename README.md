@@ -1,4 +1,4 @@
-# Scalingo-CLI v1.52.0
+# Scalingo-CLI v1.53.0
 
 ![publish workflow](https://github.com/Scalingo/cli/actions/workflows/publish.yml/badge.svg)
 
@@ -56,7 +56,7 @@ USAGE:
    scalingo [global options] command [command options] [arguments...]
 
 VERSION:
-   1.52.0
+   1.53.0
 
 AUTHOR:
    {Scalingo Team hello@scalingo.com}
@@ -253,7 +253,6 @@ COMMANDS:
 GLOBAL OPTIONS:
    --addon string              ID of the current addon (default: "<addon_id>") [$SCALINGO_ADDON]
    --app string, -a string     Name of the app (default: "<name>") [$SCALINGO_APP]
-   --format string             [json|table] (default: "table")
    --remote string, -r string  Name of the remote (default: "scalingo")
    --region string             Name of the region to use
    --help, -h                  show help
@@ -290,12 +289,12 @@ the commit for the version bump.
 
 ```bash
 git checkout <base commit ID>
-git checkout -b v1.52.0
+git checkout -b v1.53.0
 git cherry-pick -m 1 <commit ID number 1>
 git cherry-pick -m 1 <commit ID number 2>
 ...
 git cherry-pick -m 1 <commit ID number X>
-git push --set-upstream origin v1.52.0
+git push --set-upstream origin v1.53.0
 ```
 
 ### New Version Bump
@@ -310,7 +309,7 @@ Bump new version number in:
 And commit these changes:
 
 ```bash
-version="1.52.0"
+version="1.53.0"
 
 git switch --create release/${version}
 git add CHANGELOG.md README.md VERSION config/version.go
@@ -340,6 +339,6 @@ It serves as cache between GitHub and our customers for a more efficient check o
 
 You can now update the [changelog](https://doc.scalingo.com/changelog) and tweet about it!
 
-> [Changelog] CLI - Release of version 1.52.0 https://cli.scalingo.com - More news at https://changelog.scalingo.com #cli #paas #changelog #bugfix
+> [Changelog] CLI - Release of version 1.53.0 https://cli.scalingo.com - More news at https://changelog.scalingo.com #cli #paas #changelog #bugfix
 
 Add in a tweets thread the changelog of this new version.

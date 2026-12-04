@@ -2,6 +2,10 @@
 
 ## To Be Released
 
+* fix(dbdr): allow database commands to resolve databases by name or ID
+
+## 1.53.0
+
 * feat(organizations): list the apps and the databases of your organizations in the `apps` and `databases` commands, with their project displayed as `<organizationSlug>/<projectName>`
 * feat(organizations): add the `--org` flag to create a project in an organization from its slug
 * chore(deps): update go-scalingo to v11.11.0 to add the `OrganizationID` field to `ProjectAddParams` and the `AppsListByOrganization` and `DatabasesListByOrganization` methods
@@ -11,8 +15,8 @@
 * fix(keys-add): return an error when required arguments are missing
 * fix(dbng): bound database readiness polling
 * refactor(dbng): rename package to `dbdr`
-* fix(scalingo): move `json` flag documentation to the command where it's usable
-* fix(dbdr): allow database commands to resolve databases by name or ID
+* fix(scalingo): move `--format json` flag documentation to the command where it's usable
+* feat(review_apps): add support for `--format json`
 
 ## 1.52.0
 
