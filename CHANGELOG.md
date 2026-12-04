@@ -11,6 +11,7 @@
 * fix(keys-add): return an error when required arguments are missing
 * fix(dbng): bound database readiness polling
 * refactor(dbng): rename package to `dbdr`
+* fix(scalingo): move `json` flag documentation to the command where it's usable
 
 ## 1.52.0
 

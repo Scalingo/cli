@@ -25,6 +25,7 @@ var (
 		Description: "List your apps and give some details about them",
 		Flags: []cli.Flag{
 			&cli.StringFlag{Name: "project", Usage: "Filter apps by project. The filter uses the format <ownerUsername>/<projectName>"},
+			renderer.FlagFormat,
 		},
 		Usage: "List your apps",
 		Action: func(ctx context.Context, c *cli.Command) error {
