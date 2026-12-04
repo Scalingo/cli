@@ -2,6 +2,8 @@
 
 ## To Be Released
 
+* fix(dbdr): allow database commands to resolve databases by name or ID
+
 ## 1.53.0
 
 * feat(organizations): list the apps and the databases of your organizations in the `apps` and `databases` commands, with their project displayed as `<organizationSlug>/<projectName>`
