@@ -5,7 +5,24 @@ import (
 
 	"github.com/Scalingo/go-scalingo/v11"
 	"github.com/Scalingo/go-scalingo/v11/debug"
+	"github.com/Scalingo/go-utils/errors/v3"
 )
+
+// organizationIDFromSlug resolves an organization slug to its ID with a single organizations read.
+func organizationIDFromSlug(ctx context.Context, client scalingo.OrganizationsService, slug string) (string, error) {
+	organizations, err := client.OrganizationsList(ctx)
+	if err != nil {
+		return "", errors.Wrap(ctx, err, "list organizations")
+	}
+
+	for _, organization := range organizations {
+		if organization.Slug == slug && organization.ID != "" {
+			return organization.ID, nil
+		}
+	}
+
+	return "", errors.Newf(ctx, "organization %q not found", slug)
+}
 
 // OrganizationProjectSlug returns "<organization slug>/<project name>" for a project of an organization.
 // It returns an empty string when the project has no ID, belongs to the personal scope, or when its
