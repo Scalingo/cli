@@ -47,10 +47,17 @@ var (
 		Category:  "Collaborators",
 		Usage:     "Invite someone to work on an application",
 		ArgsUsage: "email",
-		Flags:     []cli.Flag{&appFlag, databaseFlag()},
+		Flags: []cli.Flag{
+			&appFlag,
+			databaseFlag(),
+			&cli.BoolFlag{Name: "limited", Value: false, Usage: "Add the collaborator with the limited role"},
+		},
 		Description: CommandDescription{
-			Description: "Invite someone to collaborate on an application, an invitation will be sent to the given email",
-			Examples:    []string{"scalingo --app my-app collaborators-add user@example.com"},
+			Description: "Invite someone to collaborate on an application, an invitation will be sent to the given email. On an application of an organization, the email must belong to a member of the organization, who is added directly without invitation",
+			Examples: []string{
+				"scalingo --app my-app collaborators-add user@example.com",
+				"scalingo --app my-app collaborators-add --limited user@example.com",
+			},
 		}.Render(),
 		Action: func(ctx context.Context, c *cli.Command) error {
 			currentResource := detect.GetCurrentResource(ctx, c)
@@ -64,7 +71,7 @@ var (
 			}
 
 			utils.CheckForConsent(ctx, currentResource, utils.ConsentTypeContainers)
-			err := collaborators.Add(ctx, currentResource, scalingo.CollaboratorAddParams{Email: c.Args().First(), IsLimited: false})
+			err := collaborators.Add(ctx, currentResource, c.Args().First(), c.Bool("limited"))
 			if err != nil {
 				errorQuit(ctx, err)
 			}

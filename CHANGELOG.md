@@ -2,6 +2,9 @@
 
 ## To Be Released
 
+* feat(collaborators): add members of the organization as collaborators of organization apps with `collaborators-add`
+* feat(collaborators): add the `--limited` flag to `collaborators-add`
+
 ## 1.53.0
 
 * feat(organizations): list the apps and the databases of your organizations in the `apps` and `databases` commands, with their project displayed as `<organizationSlug>/<projectName>`
