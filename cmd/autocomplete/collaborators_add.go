@@ -20,16 +20,32 @@ func CollaboratorsAddAutoComplete(ctx context.Context, c *cli.Command) error {
 		return nil
 	}
 
+	client, err := config.ScalingoClient(ctx)
+	if err != nil {
+		return errors.Wrapf(ctx, err, "fail to get Scalingo client")
+	}
+
+	currentApp, err := client.AppsShow(ctx, appName)
+	if err != nil {
+		return nil
+	}
+	if currentApp.Project.OrganizationID != "" {
+		candidates, err := client.CollaboratorCandidatesList(ctx, appName)
+		if err != nil {
+			return nil
+		}
+		for _, candidate := range candidates {
+			fmt.Println(candidate.Email)
+		}
+		return nil
+	}
+
 	apps, err := appsList(ctx)
 	if err != nil {
 		debug.Println("fail to get apps list:", err)
 		return nil
 	}
 
-	client, err := config.ScalingoClient(ctx)
-	if err != nil {
-		return errors.Wrapf(ctx, err, "fail to get Scalingo client")
-	}
 	currentAppCollaborators, err := client.CollaboratorsList(ctx, appName)
 	if err != nil {
 		return nil

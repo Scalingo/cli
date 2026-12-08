@@ -42,6 +42,38 @@ var (
 		},
 	}
 
+	collaboratorsCandidatesCommand = cli.Command{
+		Name:     "collaborators-candidates",
+		Category: "Collaborators",
+		Usage:    "List the organization members who can be added as collaborators of an application",
+		Flags:    []cli.Flag{&appFlag, databaseFlag()},
+		Description: CommandDescription{
+			Description: "List the members of the organization of an application who can be added as collaborators with collaborators-add. Only available for applications of an organization",
+			Examples:    []string{"scalingo --app my-app collaborators-candidates"},
+		}.Render(),
+		Action: func(ctx context.Context, c *cli.Command) error {
+			currentResource := detect.GetCurrentResource(ctx, c)
+			if c.Args().Len() != 0 {
+				err := cli.ShowCommandHelp(ctx, c, "collaborators-candidates")
+				if err != nil {
+					errorQuit(ctx, err)
+				}
+
+				return nil
+			}
+
+			err := collaborators.ListCandidates(ctx, currentResource)
+			if err != nil {
+				errorQuit(ctx, err)
+			}
+
+			return nil
+		},
+		ShellComplete: func(_ context.Context, c *cli.Command) {
+			_ = autocomplete.CmdFlagsAutoComplete(c, "collaborators-candidates")
+		},
+	}
+
 	collaboratorsAddCommand = cli.Command{
 		Name:      "collaborators-add",
 		Category:  "Collaborators",

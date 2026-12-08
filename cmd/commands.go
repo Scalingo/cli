@@ -228,6 +228,7 @@ var (
 
 		// Collaborators
 		&collaboratorsListCommand,
+		&collaboratorsCandidatesCommand,
 		&collaboratorsAddCommand,
 		&collaboratorsRemoveCommand,
 		&collaboratorsUpdateCommand,
