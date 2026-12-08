@@ -141,7 +141,7 @@ COMMANDS:
    Collaborators:
      collaborators             List the collaborators of an application
      collaborators-candidates  List the organization members who can be added as collaborators of an application
-     collaborators-add         Invite someone to work on an application
+     collaborators-add         Add or invite someone to work on an application
      collaborators-remove      Revoke permission to collaborate on an application
      collaborators-update      Update a collaborator from an application
 

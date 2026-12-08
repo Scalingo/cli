@@ -77,7 +77,7 @@ var (
 	collaboratorsAddCommand = cli.Command{
 		Name:      "collaborators-add",
 		Category:  "Collaborators",
-		Usage:     "Invite someone to work on an application",
+		Usage:     "Add or invite someone to work on an application",
 		ArgsUsage: "email",
 		Flags: []cli.Flag{
 			&appFlag,

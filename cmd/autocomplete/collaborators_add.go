@@ -26,10 +26,7 @@ func CollaboratorsAddAutoComplete(ctx context.Context, c *cli.Command) error {
 	}
 
 	currentApp, err := client.AppsShow(ctx, appName)
-	if err != nil {
-		return nil
-	}
-	if currentApp.Project.OrganizationID != "" {
+	if err == nil && currentApp.Project.OrganizationID != "" {
 		candidates, err := client.CollaboratorCandidatesList(ctx, appName)
 		if err != nil {
 			return nil
