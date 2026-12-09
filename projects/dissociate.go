@@ -5,6 +5,7 @@ import (
 
 	"github.com/Scalingo/cli/config"
 	"github.com/Scalingo/cli/io"
+	"github.com/Scalingo/go-scalingo/v11"
 	"github.com/Scalingo/go-utils/errors/v3"
 )
 
@@ -15,12 +16,21 @@ func DissociateOrganization(ctx context.Context, projectID string) error {
 		return errors.Wrap(ctx, err, "get Scalingo client")
 	}
 
-	project, err := c.ProjectDissociateOrganization(ctx, projectID)
+	project, err := dissociateOrganization(ctx, c, projectID)
 	if err != nil {
-		return errors.Wrapf(ctx, err, "move project %s back to the personal account of its owner", projectID)
+		return err
 	}
 
 	io.Status(project.Name, "has been updated\n")
 
 	return nil
+}
+
+func dissociateOrganization(ctx context.Context, client scalingo.ProjectsService, projectID string) (scalingo.Project, error) {
+	project, err := client.ProjectDissociateOrganization(ctx, projectID)
+	if err != nil {
+		return scalingo.Project{}, errors.Wrapf(ctx, err, "move project %s back to the personal account of its owner", projectID)
+	}
+
+	return project, nil
 }
