@@ -2,6 +2,8 @@
 
 ## To Be Released
 
+* feat(organizations): add the `--no-organization` flag to `projects-update` to move a project of an organization back to the personal account of its owner
+* feat(organizations): add the `--organization` flag to `projects-update` to move a personal project into an organization from its slug
 * chore(deps): update go-scalingo to v11.12.0 to add the `ProjectAssociateOrganization` and `ProjectDissociateOrganization` methods
 
 ## 1.53.0
