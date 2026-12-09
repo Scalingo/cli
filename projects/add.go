@@ -36,7 +36,7 @@ func createProject(ctx context.Context, client scalingo.API, params scalingo.Pro
 	if organizationSlug != "" {
 		organizationID, err := organizationIDFromSlug(ctx, client, organizationSlug)
 		if err != nil {
-			return scalingo.Project{}, err
+			return scalingo.Project{}, errors.Wrap(ctx, err, "resolve organization slug")
 		}
 		params.OrganizationID = organizationID
 	}
