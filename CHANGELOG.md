@@ -2,6 +2,8 @@
 
 ## To Be Released
 
+* chore(deps): update go-scalingo to v11.12.0 to add the `ProjectAssociateOrganization` and `ProjectDissociateOrganization` methods
+
 ## 1.53.0
 
 * feat(organizations): list the apps and the databases of your organizations in the `apps` and `databases` commands, with their project displayed as `<organizationSlug>/<projectName>`
