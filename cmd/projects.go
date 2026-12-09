@@ -83,8 +83,8 @@ var (
 				"It cannot change from `true` to `false`. To change the default project, update an existing project to be the new default one, or create a new default project."},
 		},
 		Description: CommandDescription{
-			Description: "Update a project, allowing to change the name, setting it as the default one or moving a personal project into an organization. " +
-				"A project cannot be moved directly from an organization to another one: move it back to the personal account first",
+			Description: "Update a project by changing its name, making it the default project, or moving it between a personal account and an organization. " +
+				"A project cannot be moved directly from one organization to another",
 			Examples: []string{
 				"scalingo projects-update --default prj-00000000-0000-0000-0000-000000000000                     # Make the project the default one",
 				"scalingo projects-update --name new-project-name prj-00000000-0000-0000-0000-000000000000       # Change the project name",
@@ -104,10 +104,11 @@ var (
 				return errors.New(ctx, "--organization expects an organization slug")
 			}
 			noOrganization := c.Bool("no-organization")
-			if organizationSlug != "" && noOrganization {
+			// Flags are exclusive as soon as they are set, even to a zero value like --default=false
+			if c.IsSet("organization") && c.IsSet("no-organization") {
 				return errors.New(ctx, "--organization and --no-organization cannot be combined")
 			}
-			if (organizationSlug != "" || noOrganization) && (c.String("name") != "" || c.Bool("default")) {
+			if (c.IsSet("organization") || c.IsSet("no-organization")) && (c.IsSet("name") || c.IsSet("default")) {
 				return errors.New(ctx, "--organization and --no-organization cannot be combined with --name or --default")
 			}
 			if organizationSlug != "" {

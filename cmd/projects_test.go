@@ -30,6 +30,7 @@ func TestProjectsAddCommand(t *testing.T) {
 		t.Run(name, func(t *testing.T) {
 			var output bytes.Buffer
 			command := projectsAddCommand
+			command.Flags = cloneProjectsFlags(t, command.Flags)
 			app := cli.Command{
 				Name:      "scalingo",
 				Commands:  []*cli.Command{&command},
@@ -79,13 +80,25 @@ func TestProjectsUpdateCommand(t *testing.T) {
 			args:          []string{"--organization", "my-org-1", "--no-organization", "prj-1"},
 			expectedError: "--organization and --no-organization cannot be combined",
 		},
+		"it rejects --organization with --no-organization set to false": {
+			args:          []string{"--organization", "my-org-1", "--no-organization=false", "prj-1"},
+			expectedError: "--organization and --no-organization cannot be combined",
+		},
+		"it rejects --organization with --default set to false": {
+			args:          []string{"--organization", "my-org-1", "--default=false", "prj-1"},
+			expectedError: "--organization and --no-organization cannot be combined with --name or --default",
+		},
+		"it rejects --organization with an empty --name": {
+			args:          []string{"--organization", "my-org-1", "--name=", "prj-1"},
+			expectedError: "--organization and --no-organization cannot be combined with --name or --default",
+		},
 	}
 
 	for name, test := range tests {
 		t.Run(name, func(t *testing.T) {
 			var output bytes.Buffer
 			command := projectsUpdateCommand
-			command.Flags = cloneProjectsFlags(command.Flags)
+			command.Flags = cloneProjectsFlags(t, command.Flags)
 			app := cli.Command{
 				Name:      "scalingo",
 				Commands:  []*cli.Command{&command},
@@ -105,7 +118,9 @@ func TestProjectsUpdateCommand(t *testing.T) {
 }
 
 // cloneProjectsFlags gives each test pristine flags: a flag remembers that it was set across runs.
-func cloneProjectsFlags(flags []cli.Flag) []cli.Flag {
+func cloneProjectsFlags(t *testing.T, flags []cli.Flag) []cli.Flag {
+	t.Helper()
+
 	cloned := make([]cli.Flag, 0, len(flags))
 	for _, flag := range flags {
 		switch f := flag.(type) {
@@ -115,6 +130,8 @@ func cloneProjectsFlags(flags []cli.Flag) []cli.Flag {
 		case *cli.BoolFlag:
 			clone := *f
 			cloned = append(cloned, &clone)
+		default:
+			t.Fatalf("cloneProjectsFlags(%T): unsupported flag type", flag)
 		}
 	}
 
