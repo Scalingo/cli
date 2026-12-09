@@ -26,6 +26,7 @@ func AssociateOrganization(ctx context.Context, projectID, organizationSlug stri
 	return nil
 }
 
+// associateOrganization resolves the organization slug to its ID, then moves the project into this organization.
 func associateOrganization(ctx context.Context, client scalingo.API, projectID, organizationSlug string) (scalingo.Project, error) {
 	organizationID, err := organizationIDFromSlug(ctx, client, organizationSlug)
 	if err != nil {

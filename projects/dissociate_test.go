@@ -21,20 +21,20 @@ func TestDissociateOrganization(t *testing.T) {
 	}
 
 	tests := map[string]struct {
-		expectations       func(ctx context.Context, client *scalingomock.MockProjectsService)
+		expectations       func(ctx context.Context, client *scalingomock.MockAPI)
 		expected           scalingo.Project
 		expectedError      string
 		expectedErrorCause error
 	}{
 		"it moves the project back to the personal account of its owner": {
-			expectations: func(ctx context.Context, client *scalingomock.MockProjectsService) {
+			expectations: func(ctx context.Context, client *scalingomock.MockAPI) {
 				client.EXPECT().ProjectDissociateOrganization(ctx, "prj-1").
 					Return(scalingo.Project{ID: "prj-1", Name: "my-project"}, nil)
 			},
 			expected: scalingo.Project{ID: "prj-1", Name: "my-project"},
 		},
 		"it returns the API error": {
-			expectations: func(ctx context.Context, client *scalingomock.MockProjectsService) {
+			expectations: func(ctx context.Context, client *scalingomock.MockAPI) {
 				client.EXPECT().ProjectDissociateOrganization(ctx, "prj-1").Return(scalingo.Project{}, forbiddenErr)
 			},
 			expectedError:      "move project prj-1 back to the personal account of its owner",
@@ -45,7 +45,7 @@ func TestDissociateOrganization(t *testing.T) {
 	for name, test := range tests {
 		t.Run(name, func(t *testing.T) {
 			ctx := t.Context()
-			client := scalingomock.NewMockProjectsService(gomock.NewController(t))
+			client := scalingomock.NewMockAPI(gomock.NewController(t))
 			test.expectations(ctx, client)
 
 			project, err := dissociateOrganization(ctx, client, "prj-1")

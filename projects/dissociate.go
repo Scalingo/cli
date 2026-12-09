@@ -26,7 +26,8 @@ func DissociateOrganization(ctx context.Context, projectID string) error {
 	return nil
 }
 
-func dissociateOrganization(ctx context.Context, client scalingo.ProjectsService, projectID string) (scalingo.Project, error) {
+// dissociateOrganization moves the project back to the personal account of its owner and returns it.
+func dissociateOrganization(ctx context.Context, client scalingo.API, projectID string) (scalingo.Project, error) {
 	project, err := client.ProjectDissociateOrganization(ctx, projectID)
 	if err != nil {
 		return scalingo.Project{}, errors.Wrapf(ctx, err, "move project %s back to the personal account of its owner", projectID)
