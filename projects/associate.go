@@ -29,12 +29,12 @@ func AssociateOrganization(ctx context.Context, projectID, organizationSlug stri
 func associateOrganization(ctx context.Context, client scalingo.API, projectID, organizationSlug string) (scalingo.Project, error) {
 	organizationID, err := organizationIDFromSlug(ctx, client, organizationSlug)
 	if err != nil {
-		return scalingo.Project{}, errors.Wrap(ctx, err, "resolve organization slug")
+		return scalingo.Project{}, errors.Wrapf(ctx, err, "get the ID of organization %s", organizationSlug)
 	}
 
 	project, err := client.ProjectAssociateOrganization(ctx, projectID, organizationID)
 	if err != nil {
-		return scalingo.Project{}, errors.Wrap(ctx, err, "associate project to organization")
+		return scalingo.Project{}, errors.Wrapf(ctx, err, "move project %s into organization %s", projectID, organizationSlug)
 	}
 
 	return project, nil

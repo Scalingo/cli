@@ -55,7 +55,7 @@ func TestAssociateOrganization(t *testing.T) {
 				client.EXPECT().ProjectAssociateOrganization(ctx, "prj-1", myOrg.ID).
 					Return(scalingo.Project{}, forbiddenErr)
 			},
-			expectedError:      "associate project to organization",
+			expectedError:      "move project prj-1 into organization my-org-1",
 			expectedErrorCause: forbiddenErr,
 		},
 	}

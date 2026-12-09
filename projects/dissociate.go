@@ -17,7 +17,7 @@ func DissociateOrganization(ctx context.Context, projectID string) error {
 
 	project, err := c.ProjectDissociateOrganization(ctx, projectID)
 	if err != nil {
-		return errors.Wrap(ctx, err, "dissociate project from organization")
+		return errors.Wrapf(ctx, err, "move project %s back to the personal account of its owner", projectID)
 	}
 
 	io.Status(project.Name, "has been updated\n")
