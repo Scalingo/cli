@@ -87,9 +87,9 @@ func render(w stdio.Writer, currentUser *scalingo.User, databases []listedDataba
 	for _, listed := range databases {
 		db := listed.database
 		role := utils.AppRole(currentUser, &db.App)
-		organizationSlug := ""
+		projectScope := db.App.Owner.Username
 		if listed.organization != nil {
-			organizationSlug = listed.organization.Slug
+			projectScope = listed.organization.Slug
 		}
 
 		_ = t.Append([]string{
@@ -99,7 +99,7 @@ func render(w stdio.Writer, currentUser *scalingo.User, databases []listedDataba
 			db.Plan,
 			string(role),
 			string(db.Database.Status),
-			utils.OrganizationProjectLabel(organizationSlug, db.App.Project.Name),
+			utils.ProjectLabel(projectScope, db.App.Project.Name),
 		})
 	}
 

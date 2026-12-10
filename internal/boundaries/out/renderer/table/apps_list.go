@@ -56,5 +56,5 @@ func appProject(listed apps.ListedApp) string {
 	if listed.Organization == nil {
 		return listed.App.ProjectSlug()
 	}
-	return utils.OrganizationProjectLabel(listed.Organization.Slug, listed.App.Project.Name)
+	return utils.ProjectLabel(listed.Organization.Slug, listed.App.Project.Name)
 }
