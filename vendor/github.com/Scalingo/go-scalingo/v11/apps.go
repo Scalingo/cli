@@ -157,8 +157,9 @@ type App struct {
 // appProject is a partial copy of the type `Project` in `projects.go`
 // This is required because the API doesn't fill the entire object in the scope of applications.
 type appProject struct {
-	ID   string `json:"id"`
-	Name string `json:"name"`
+	ID             string `json:"id"`
+	Name           string `json:"name"`
+	OrganizationID string `json:"organization_id"`
 }
 
 // ProjectSlug returns a unique identifier for a project, under the format <ownerUsername>/<projectName>.
