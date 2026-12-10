@@ -10,6 +10,7 @@ import (
 	"github.com/Scalingo/cli/apps"
 	"github.com/Scalingo/cli/internal/boundaries/out/renderer"
 	"github.com/Scalingo/cli/io"
+	"github.com/Scalingo/cli/projects"
 	"github.com/Scalingo/cli/utils"
 	"github.com/Scalingo/go-scalingo/v11"
 	"github.com/Scalingo/go-utils/errors/v3"
@@ -56,5 +57,5 @@ func appProject(listed apps.ListedApp) string {
 	if listed.Organization == nil {
 		return listed.App.ProjectSlug()
 	}
-	return utils.ProjectLabel(listed.Organization.Slug, listed.App.Project.Name)
+	return projects.Label(listed.Organization.Slug, listed.App.Project.Name)
 }

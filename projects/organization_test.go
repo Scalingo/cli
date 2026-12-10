@@ -12,7 +12,7 @@ import (
 	"github.com/Scalingo/go-scalingo/v11/scalingomock"
 )
 
-func TestProjectSlug(t *testing.T) {
+func TestSlug(t *testing.T) {
 	acme := scalingo.Organization{ID: "org-acme", Slug: "acme", Name: "Acme Corp"}
 	globex := scalingo.Organization{ID: "org-globex", Slug: "globex", Name: "Globex Inc"}
 
@@ -95,7 +95,7 @@ func TestProjectSlug(t *testing.T) {
 			client := scalingomock.NewMockAPI(gomock.NewController(t))
 			test.expectations(ctx, client)
 
-			slug := ProjectSlug(ctx, client, test.projectID)
+			slug := Slug(ctx, client, test.projectID)
 
 			assert.Equal(t, test.expectedSlug, slug)
 		})

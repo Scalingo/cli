@@ -9,6 +9,7 @@ import (
 
 	"github.com/Scalingo/cli/config"
 	"github.com/Scalingo/cli/io"
+	"github.com/Scalingo/cli/projects"
 	"github.com/Scalingo/cli/utils"
 	"github.com/Scalingo/go-scalingo/v11"
 	"github.com/Scalingo/go-utils/errors/v3"
@@ -99,7 +100,7 @@ func render(w stdio.Writer, currentUser *scalingo.User, databases []listedDataba
 			db.Plan,
 			string(role),
 			string(db.Database.Status),
-			utils.ProjectLabel(projectScope, db.App.Project.Name),
+			projects.Label(projectScope, db.App.Project.Name),
 		})
 	}
 
