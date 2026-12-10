@@ -2,6 +2,8 @@
 
 ## To Be Released
 
+* fix(projects): display personal projects as `<ownerUsername>/<projectName>` in the confirmation of `create` and `database-create` and in the `databases` command, consistently with the `apps` command
+
 ## 1.53.0
 
 * feat(organizations): list the apps and the databases of your organizations in the `apps` and `databases` commands, with their project displayed as `<organizationSlug>/<projectName>`
