@@ -5,7 +5,7 @@
 * feat(collaborators): add members of the organization as collaborators of organization apps with `collaborators-add`
 * feat(collaborators): add the `--limited` flag to `collaborators-add`
 * feat(collaborators): add the `collaborators-candidates` command to list the organization members who can be added to an app, also suggested by the completion of `collaborators-add`
-* chore(deps): update go-scalingo to v11.13.0 to add the `CollaboratorCandidatesList` method, the `UserID` field to `CollaboratorAddParams`, the `OrganizationID` field to the app project, and the `ProjectAssociateOrganization` and `ProjectDissociateOrganization` methods
+* chore(deps): update go-scalingo to v11.13.0
 
 ## 1.53.0
 
