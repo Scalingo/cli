@@ -62,19 +62,19 @@ func TestProjectsUpdateCommand(t *testing.T) {
 		},
 		"it rejects --name with --organization": {
 			args:          []string{"--organization", "my-org-1", "--name", "new-name", "prj-1"},
-			expectedError: "--organization and --no-organization cannot be combined with --name or --default",
+			expectedError: "--organization cannot be combined with --name or --default",
 		},
 		"it rejects --default with --organization": {
 			args:          []string{"--organization", "my-org-1", "--default", "prj-1"},
-			expectedError: "--organization and --no-organization cannot be combined with --name or --default",
+			expectedError: "--organization cannot be combined with --name or --default",
 		},
 		"it rejects --name with --no-organization": {
 			args:          []string{"--no-organization", "--name", "new-name", "prj-1"},
-			expectedError: "--organization and --no-organization cannot be combined with --name or --default",
+			expectedError: "--no-organization cannot be combined with --name or --default",
 		},
 		"it rejects --default with --no-organization": {
 			args:          []string{"--no-organization", "--default", "prj-1"},
-			expectedError: "--organization and --no-organization cannot be combined with --name or --default",
+			expectedError: "--no-organization cannot be combined with --name or --default",
 		},
 		"it rejects --organization with --no-organization": {
 			args:          []string{"--organization", "my-org-1", "--no-organization", "prj-1"},
@@ -86,11 +86,11 @@ func TestProjectsUpdateCommand(t *testing.T) {
 		},
 		"it rejects --organization with --default set to false": {
 			args:          []string{"--organization", "my-org-1", "--default=false", "prj-1"},
-			expectedError: "--organization and --no-organization cannot be combined with --name or --default",
+			expectedError: "--organization cannot be combined with --name or --default",
 		},
 		"it rejects --organization with an empty --name": {
 			args:          []string{"--organization", "my-org-1", "--name=", "prj-1"},
-			expectedError: "--organization and --no-organization cannot be combined with --name or --default",
+			expectedError: "--organization cannot be combined with --name or --default",
 		},
 	}
 
