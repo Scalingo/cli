@@ -2,6 +2,7 @@
 
 ## To Be Released
 
+* chore(deps): update go-scalingo to v11.12.0 to add the `ProjectAssociateOrganization` and `ProjectDissociateOrganization` methods
 * fix(projects): display personal projects as `<ownerUsername>/<projectName>` in the confirmation of `create` and `database-create` and in the `databases` command, consistently with the `apps` command
 
 ## 1.53.0

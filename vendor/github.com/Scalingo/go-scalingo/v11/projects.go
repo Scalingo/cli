@@ -12,6 +12,8 @@ type ProjectsService interface {
 	ProjectsListByOrganization(ctx context.Context, organizationID string) ([]Project, error)
 	ProjectAdd(ctx context.Context, params ProjectAddParams) (Project, error)
 	ProjectUpdate(ctx context.Context, projectID string, params ProjectUpdateParams) (Project, error)
+	ProjectAssociateOrganization(ctx context.Context, projectID string, organizationID string) (Project, error)
+	ProjectDissociateOrganization(ctx context.Context, projectID string) (Project, error)
 	ProjectGet(ctx context.Context, projectID string) (Project, error)
 	ProjectDelete(ctx context.Context, projectID string) error
 	ProjectPrivateNetworkGet(ctx context.Context, projectID string) (ProjectPrivateNetwork, error)
@@ -68,6 +70,14 @@ type projectUpdateParamsPayload struct {
 	Project ProjectUpdateParams `json:"project"`
 }
 
+type projectOrganizationParams struct {
+	OrganizationID string `json:"organization_id"`
+}
+
+type projectOrganizationParamsPayload struct {
+	Project projectOrganizationParams `json:"project"`
+}
+
 func (c *Client) ProjectsList(ctx context.Context) ([]Project, error) {
 	return c.projectsList(ctx, nil)
 }
@@ -104,6 +114,31 @@ func (c *Client) ProjectUpdate(ctx context.Context, projectID string, params Pro
 	err := c.ScalingoAPI().ResourceUpdate(ctx, projectResource, projectID, projectUpdateParamsPayload{Project: params}, &projectRes)
 	if err != nil {
 		return Project{}, errors.Wrap(ctx, err, "update project")
+	}
+
+	return projectRes.Project, nil
+}
+
+// ProjectAssociateOrganization moves a personal project into the organization identified by its UUID.
+func (c *Client) ProjectAssociateOrganization(ctx context.Context, projectID string, organizationID string) (Project, error) {
+	if organizationID == "" {
+		return Project{}, errors.New(ctx, "organization ID is required")
+	}
+
+	return c.projectUpdateOrganization(ctx, projectID, organizationID)
+}
+
+// ProjectDissociateOrganization moves a project of an organization back to the personal scope of its owner.
+func (c *Client) ProjectDissociateOrganization(ctx context.Context, projectID string) (Project, error) {
+	return c.projectUpdateOrganization(ctx, projectID, "")
+}
+
+func (c *Client) projectUpdateOrganization(ctx context.Context, projectID string, organizationID string) (Project, error) {
+	var projectRes ProjectRes
+	payload := projectOrganizationParamsPayload{Project: projectOrganizationParams{OrganizationID: organizationID}}
+	err := c.ScalingoAPI().ResourceUpdate(ctx, projectResource, projectID, payload, &projectRes)
+	if err != nil {
+		return Project{}, errors.Wrap(ctx, err, "update project organization")
 	}
 
 	return projectRes.Project, nil
