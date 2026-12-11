@@ -103,7 +103,7 @@ var (
 			}
 
 			utils.CheckForConsent(ctx, currentResource, utils.ConsentTypeContainers)
-			err := collaborators.Add(ctx, currentResource, c.Args().First(), c.Bool("limited"))
+			err := collaborators.Add(ctx, currentResource, scalingo.CollaboratorAddParams{Email: c.Args().First(), IsLimited: c.Bool("limited")})
 			if err != nil {
 				errorQuit(ctx, err)
 			}

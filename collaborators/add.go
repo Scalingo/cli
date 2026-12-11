@@ -10,13 +10,13 @@ import (
 	"github.com/Scalingo/go-utils/errors/v3"
 )
 
-func Add(ctx context.Context, app, email string, isLimited bool) error {
+func Add(ctx context.Context, app string, params scalingo.CollaboratorAddParams) error {
 	c, err := config.ScalingoClient(ctx)
 	if err != nil {
 		return errors.Wrap(ctx, err, "get Scalingo client")
 	}
 
-	collaborator, err := addCollaborator(ctx, c, app, email, isLimited)
+	collaborator, err := addCollaborator(ctx, c, app, params)
 	if err != nil {
 		return err
 	}
@@ -32,25 +32,23 @@ func Add(ctx context.Context, app, email string, isLimited bool) error {
 
 // addCollaborator invites the email on a personal app. On an organization app, no invitation is sent: the email
 // must match an eligible member of the organization, who is added directly by user ID.
-func addCollaborator(ctx context.Context, client scalingo.API, app, email string, isLimited bool) (scalingo.Collaborator, error) {
+func addCollaborator(ctx context.Context, client scalingo.API, app string, params scalingo.CollaboratorAddParams) (scalingo.Collaborator, error) {
 	a, err := client.AppsShow(ctx, app)
 	if err != nil {
 		return scalingo.Collaborator{}, errors.Wrap(ctx, err, "get app")
 	}
 
-	params := scalingo.CollaboratorAddParams{IsLimited: isLimited}
-	if a.Project.OrganizationID == "" {
-		params.Email = email
-	} else {
+	if a.Project.OrganizationID != "" {
 		candidates, err := client.CollaboratorCandidatesList(ctx, app)
 		if err != nil {
 			return scalingo.Collaborator{}, errors.Wrap(ctx, err, "list collaborator candidates")
 		}
 
-		params.UserID = findCandidateID(candidates, email)
+		params.UserID = findCandidateID(candidates, params.Email)
 		if params.UserID == "" {
-			return scalingo.Collaborator{}, errors.Newf(ctx, "%s cannot be added to %s: not an eligible member of its organization, or already a collaborator", email, app)
+			return scalingo.Collaborator{}, errors.Newf(ctx, "%s cannot be added to %s: not an eligible member of its organization, or already a collaborator", params.Email, app)
 		}
+		params.Email = ""
 	}
 
 	collaborator, err := client.CollaboratorAdd(ctx, app, params)

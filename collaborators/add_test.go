@@ -30,16 +30,14 @@ func TestAddCollaborator(t *testing.T) {
 	apiErr := stderrors.New("API unavailable")
 
 	tests := map[string]struct {
-		email              string
-		isLimited          bool
+		params             scalingo.CollaboratorAddParams
 		expectations       func(ctx context.Context, client *scalingomock.MockAPI)
 		expected           scalingo.Collaborator
 		expectedError      string
 		expectedErrorCause error
 	}{
 		"it adds the organization member matching the email, whatever its case": {
-			email:     "Bob@Example.com",
-			isLimited: true,
+			params: scalingo.CollaboratorAddParams{Email: "Bob@Example.com", IsLimited: true},
 			expectations: func(ctx context.Context, client *scalingomock.MockAPI) {
 				gomock.InOrder(
 					client.EXPECT().AppsShow(ctx, appName).Return(newApp(organizationID), nil),
@@ -51,7 +49,7 @@ func TestAddCollaborator(t *testing.T) {
 			expected: scalingo.Collaborator{ID: "col-2", Email: bob.Email, Status: scalingo.CollaboratorStatusAccepted, IsLimited: true},
 		},
 		"it does not add anyone when no organization member matches the email": {
-			email: "carol@example.com",
+			params: scalingo.CollaboratorAddParams{Email: "carol@example.com"},
 			expectations: func(ctx context.Context, client *scalingomock.MockAPI) {
 				client.EXPECT().AppsShow(ctx, appName).Return(newApp(organizationID), nil)
 				client.EXPECT().CollaboratorCandidatesList(ctx, appName).Return([]scalingo.CollaboratorCandidate{alice, bob}, nil)
@@ -59,7 +57,7 @@ func TestAddCollaborator(t *testing.T) {
 			expectedError: "carol@example.com cannot be added to my-app: not an eligible member of its organization, or already a collaborator",
 		},
 		"it invites by email on a personal app without listing candidates": {
-			email: "carol@example.com",
+			params: scalingo.CollaboratorAddParams{Email: "carol@example.com"},
 			expectations: func(ctx context.Context, client *scalingomock.MockAPI) {
 				client.EXPECT().AppsShow(ctx, appName).Return(newApp(""), nil)
 				client.EXPECT().CollaboratorAdd(ctx, appName, scalingo.CollaboratorAddParams{Email: "carol@example.com"}).
@@ -68,8 +66,7 @@ func TestAddCollaborator(t *testing.T) {
 			expected: scalingo.Collaborator{ID: "col-3", Email: "carol@example.com", Status: scalingo.CollaboratorStatusPending},
 		},
 		"it invites a limited collaborator by email on a personal app": {
-			email:     "carol@example.com",
-			isLimited: true,
+			params: scalingo.CollaboratorAddParams{Email: "carol@example.com", IsLimited: true},
 			expectations: func(ctx context.Context, client *scalingomock.MockAPI) {
 				client.EXPECT().AppsShow(ctx, appName).Return(newApp(""), nil)
 				client.EXPECT().CollaboratorAdd(ctx, appName, scalingo.CollaboratorAddParams{Email: "carol@example.com", IsLimited: true}).
@@ -78,14 +75,14 @@ func TestAddCollaborator(t *testing.T) {
 			expected: scalingo.Collaborator{ID: "col-4", Email: "carol@example.com", Status: scalingo.CollaboratorStatusPending, IsLimited: true},
 		},
 		"it returns the error when the app cannot be fetched": {
-			email: bob.Email,
+			params: scalingo.CollaboratorAddParams{Email: bob.Email},
 			expectations: func(ctx context.Context, client *scalingomock.MockAPI) {
 				client.EXPECT().AppsShow(ctx, appName).Return(nil, apiErr)
 			},
 			expectedErrorCause: apiErr,
 		},
 		"it returns the error when the candidates cannot be listed": {
-			email: bob.Email,
+			params: scalingo.CollaboratorAddParams{Email: bob.Email},
 			expectations: func(ctx context.Context, client *scalingomock.MockAPI) {
 				client.EXPECT().AppsShow(ctx, appName).Return(newApp(organizationID), nil)
 				client.EXPECT().CollaboratorCandidatesList(ctx, appName).Return(nil, apiErr)
@@ -93,7 +90,7 @@ func TestAddCollaborator(t *testing.T) {
 			expectedErrorCause: apiErr,
 		},
 		"it returns the error when the API refuses to add the organization member": {
-			email: bob.Email,
+			params: scalingo.CollaboratorAddParams{Email: bob.Email},
 			expectations: func(ctx context.Context, client *scalingomock.MockAPI) {
 				client.EXPECT().AppsShow(ctx, appName).Return(newApp(organizationID), nil)
 				client.EXPECT().CollaboratorCandidatesList(ctx, appName).Return([]scalingo.CollaboratorCandidate{bob}, nil)
@@ -109,7 +106,7 @@ func TestAddCollaborator(t *testing.T) {
 			client := scalingomock.NewMockAPI(gomock.NewController(t))
 			test.expectations(ctx, client)
 
-			collaborator, err := addCollaborator(ctx, client, appName, test.email, test.isLimited)
+			collaborator, err := addCollaborator(ctx, client, appName, test.params)
 
 			if test.expectedError != "" || test.expectedErrorCause != nil {
 				require.Error(t, err)
