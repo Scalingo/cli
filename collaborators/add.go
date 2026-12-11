@@ -30,8 +30,10 @@ func Add(ctx context.Context, app string, params scalingo.CollaboratorAddParams)
 	return nil
 }
 
-// addCollaborator invites the email on a personal app. On an organization app, no invitation is sent: the email
-// must match an eligible member of the organization, who is added directly by user ID.
+// addCollaborator adds a collaborator to the app, identified by params.Email:
+//   - personal app: an invitation is sent to that email.
+//   - organization app: the email must belong to a member of the organization who is not a collaborator yet.
+//     This member is added directly, without any invitation.
 func addCollaborator(ctx context.Context, client scalingo.API, app string, params scalingo.CollaboratorAddParams) (scalingo.Collaborator, error) {
 	a, err := client.AppsShow(ctx, app)
 	if err != nil {
