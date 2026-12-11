@@ -108,8 +108,11 @@ var (
 			if c.IsSet("organization") && c.IsSet("no-organization") {
 				return errors.New(ctx, "--organization and --no-organization cannot be combined")
 			}
-			if (c.IsSet("organization") || c.IsSet("no-organization")) && (c.IsSet("name") || c.IsSet("default")) {
-				return errors.New(ctx, "--organization and --no-organization cannot be combined with --name or --default")
+			if c.IsSet("organization") && (c.IsSet("name") || c.IsSet("default")) {
+				return errors.New(ctx, "--organization cannot be combined with --name or --default")
+			}
+			if c.IsSet("no-organization") && (c.IsSet("name") || c.IsSet("default")) {
+				return errors.New(ctx, "--no-organization cannot be combined with --name or --default")
 			}
 			if organizationSlug != "" {
 				err := projects.AssociateOrganization(ctx, projectID, organizationSlug)
