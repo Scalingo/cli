@@ -34,26 +34,26 @@ func Add(ctx context.Context, app string, params scalingo.CollaboratorAddParams)
 //   - personal app: an invitation is sent to that email.
 //   - organization app: the email must belong to a member of the organization who is not a collaborator yet.
 //     This member is added directly, without any invitation.
-func addCollaborator(ctx context.Context, client scalingo.API, app string, params scalingo.CollaboratorAddParams) (scalingo.Collaborator, error) {
-	a, err := client.AppsShow(ctx, app)
+func addCollaborator(ctx context.Context, client scalingo.API, appName string, params scalingo.CollaboratorAddParams) (scalingo.Collaborator, error) {
+	app, err := client.AppsShow(ctx, appName)
 	if err != nil {
 		return scalingo.Collaborator{}, errors.Wrap(ctx, err, "get app")
 	}
 
-	if a.Project.OrganizationID != "" {
-		candidates, err := client.CollaboratorCandidatesList(ctx, app)
+	if app.Project.OrganizationID != "" {
+		candidates, err := client.CollaboratorCandidatesList(ctx, appName)
 		if err != nil {
 			return scalingo.Collaborator{}, errors.Wrap(ctx, err, "list collaborator candidates")
 		}
 
 		params.UserID = findCandidateID(candidates, params.Email)
 		if params.UserID == "" {
-			return scalingo.Collaborator{}, errors.Newf(ctx, "%s cannot be added to %s: not an eligible member of its organization, or already a collaborator", params.Email, app)
+			return scalingo.Collaborator{}, errors.Newf(ctx, "%s cannot be added to %s: not an eligible member of its organization, or already a collaborator", params.Email, appName)
 		}
 		params.Email = ""
 	}
 
-	collaborator, err := client.CollaboratorAdd(ctx, app, params)
+	collaborator, err := client.CollaboratorAdd(ctx, appName, params)
 	if err != nil {
 		return scalingo.Collaborator{}, errors.Wrap(ctx, err, "add collaborator")
 	}
