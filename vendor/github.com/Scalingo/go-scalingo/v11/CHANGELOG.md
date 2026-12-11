@@ -2,6 +2,10 @@
 
 ## To Be Released
 
+## 11.13.0
+
+* feat(collaborators): add organization members as collaborators
+
 ## 11.12.0
 
 * feat(projects): add `ProjectAssociateOrganization` and `ProjectDissociateOrganization` methods to move a project into an organization or back to its owner's personal scope
