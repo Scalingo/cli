@@ -46,10 +46,11 @@ func addCollaborator(ctx context.Context, client scalingo.API, appName string, p
 			return scalingo.Collaborator{}, errors.Wrap(ctx, err, "list collaborator candidates")
 		}
 
-		params.UserID = findCandidateID(candidates, params.Email)
-		if params.UserID == "" {
+		userID, found := findCandidateID(candidates, params.Email)
+		if !found {
 			return scalingo.Collaborator{}, errors.Newf(ctx, "%s cannot be added to %s: not an eligible member of its organization, or already a collaborator", params.Email, appName)
 		}
+		params.UserID = userID
 		params.Email = ""
 	}
 
@@ -61,12 +62,12 @@ func addCollaborator(ctx context.Context, client scalingo.API, appName string, p
 	return collaborator, nil
 }
 
-// findCandidateID returns the ID of the candidate with the given email, or an empty string if there is none.
-func findCandidateID(candidates []scalingo.CollaboratorCandidate, email string) string {
+// findCandidateID returns the ID of the candidate with the given email, and whether such a candidate was found.
+func findCandidateID(candidates []scalingo.CollaboratorCandidate, email string) (string, bool) {
 	for _, candidate := range candidates {
 		if strings.EqualFold(candidate.Email, email) {
-			return candidate.ID
+			return candidate.ID, true
 		}
 	}
-	return ""
+	return "", false
 }
