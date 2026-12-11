@@ -24,11 +24,13 @@ func organizationIDFromSlug(ctx context.Context, client scalingo.OrganizationsSe
 	return "", errors.Newf(ctx, "organization %q not found", slug)
 }
 
-// OrganizationProjectSlug returns "<organization slug>/<project name>" for a project of an organization.
-// It returns an empty string when the project has no ID, belongs to the personal scope, or when its
-// organization cannot be resolved. A failure must not fail the caller, which keeps its own output.
-// It performs at most one project read and one organizations read.
-func OrganizationProjectSlug(ctx context.Context, client scalingo.API, projectID string) string {
+// Slug returns "<owner username>/<project name>" for a personal project and
+// "<organization slug>/<project name>" for a project of an organization.
+// It returns an empty string when the project has no ID or no name, when the owner username of a personal
+// project is unknown, or when the organization cannot be resolved. A failure must not fail the caller,
+// which keeps its own output.
+// It performs at most one project read, and one organizations read for a project of an organization.
+func Slug(ctx context.Context, client scalingo.API, projectID string) string {
 	if projectID == "" {
 		return ""
 	}
@@ -38,8 +40,14 @@ func OrganizationProjectSlug(ctx context.Context, client scalingo.API, projectID
 		debug.Printf("[Projects] Fail to get the project %s: %v\n", projectID, err)
 		return ""
 	}
-	if project.OrganizationID == "" {
+	if project.Name == "" {
 		return ""
+	}
+	if project.OrganizationID == "" {
+		if project.Owner.Username == "" {
+			return ""
+		}
+		return Label(project.Owner.Username, project.Name)
 	}
 
 	organizations, err := client.OrganizationsList(ctx)
@@ -50,7 +58,7 @@ func OrganizationProjectSlug(ctx context.Context, client scalingo.API, projectID
 
 	for _, organization := range organizations {
 		if organization.ID == project.OrganizationID && organization.Slug != "" {
-			return organization.Slug + "/" + project.Name
+			return Label(organization.Slug, project.Name)
 		}
 	}
 
