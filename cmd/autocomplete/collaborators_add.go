@@ -25,6 +25,8 @@ func CollaboratorsAddAutoComplete(ctx context.Context, c *cli.Command) error {
 		return errors.Wrapf(ctx, err, "fail to get Scalingo client")
 	}
 
+	// Only members of the organization can be added to an organization app, and the
+	// API lists those who are not collaborators yet: suggest exactly them.
 	currentApp, err := client.AppsShow(ctx, appName)
 	if err == nil && currentApp.Project.OrganizationID != "" {
 		candidates, err := client.CollaboratorCandidatesList(ctx, appName)
@@ -37,6 +39,8 @@ func CollaboratorsAddAutoComplete(ctx context.Context, c *cli.Command) error {
 		return nil
 	}
 
+	// On non-organization app, anyone can be invited by email: we suggest the collaborators
+	// of the user's other apps who are not collaborators of this app yet.
 	apps, err := appsList(ctx)
 	if err != nil {
 		debug.Println("fail to get apps list:", err)
