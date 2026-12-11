@@ -5,6 +5,7 @@
 * feat(organizations): add the `--no-organization` flag to `projects-update` to move a project of an organization back to the personal account of its owner
 * feat(organizations): add the `--organization` flag to `projects-update` to move a personal project into an organization from its slug
 * chore(deps): update go-scalingo to v11.12.0 to add the `ProjectAssociateOrganization` and `ProjectDissociateOrganization` methods
+* fix(projects): display personal projects as `<ownerUsername>/<projectName>` in the confirmation of `create` and `database-create` and in the `databases` command, consistently with the `apps` command
 
 ## 1.53.0
 

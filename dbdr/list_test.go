@@ -109,15 +109,17 @@ func TestListWithOrganizations(t *testing.T) {
 
 func TestRender(t *testing.T) {
 	acme := &scalingo.Organization{ID: "org-acme", Slug: "acme"}
-	currentUser := &scalingo.User{Email: "john@example.com"}
-	newDatabase := func(id, projectName, ownerEmail string) scalingo.DatabaseNG {
+	currentUser := &scalingo.User{Username: "john", Email: "john@example.com"}
+	john := scalingo.Owner{Username: currentUser.Username, Email: currentUser.Email}
+	jane := scalingo.Owner{Username: "jane", Email: "jane@example.com"}
+	newDatabase := func(id, projectName string, owner scalingo.Owner) scalingo.DatabaseNG {
 		database := scalingo.DatabaseNG{
 			ID:         id,
 			Name:       id + "-name",
 			Technology: "postgresql",
 			Plan:       "postgresql-dr-starter-4096",
 			Database:   scalingo.Database{Status: scalingo.DatabaseStatusRunning},
-			App:        scalingo.App{Owner: scalingo.Owner{Email: ownerEmail}},
+			App:        scalingo.App{Owner: owner},
 		}
 		database.App.Project.Name = projectName
 		return database
@@ -127,21 +129,45 @@ func TestRender(t *testing.T) {
 		output := &bytes.Buffer{}
 
 		err := render(output, currentUser, []listedDatabase{
-			{database: newDatabase("db-1", "default", currentUser.Email)},
-			{database: newDatabase("db-2", "default", "jane@example.com"), organization: acme},
+			{database: newDatabase("db-1", "default", john)},
+			{database: newDatabase("db-2", "default", jane), organization: acme},
 		})
 
 		require.NoError(t, err)
 		assert.Regexp(t, `│\s+ID\s+│\s+NAME\s+│\s+TYPE\s+│\s+PLAN\s+│\s+ROLE\s+│\s+STATUS\s+│\s+PROJECT\s+│`, output.String())
-		assert.Regexp(t, `│\s+db-1\s+│\s+db-1-name\s+│\s+postgresql\s+│\s+postgresql-dr-starter-4096\s+│\s+owner\s+│\s+running\s+│\s+default\s+│`, output.String())
+		assert.Regexp(t, `│\s+db-1\s+│\s+db-1-name\s+│\s+postgresql\s+│\s+postgresql-dr-starter-4096\s+│\s+owner\s+│\s+running\s+│\s+john/default\s+│`, output.String())
 		assert.Regexp(t, `│\s+db-2\s+│\s+db-2-name\s+│\s+postgresql\s+│\s+postgresql-dr-starter-4096\s+│\s+collaborator\s+│\s+running\s+│\s+acme/default\s+│`, output.String())
+	})
+
+	t.Run("it displays the owner username of a personal database on which the current user collaborates", func(t *testing.T) {
+		output := &bytes.Buffer{}
+
+		err := render(output, currentUser, []listedDatabase{
+			{database: newDatabase("db-1", "default", jane)},
+		})
+
+		require.NoError(t, err)
+		assert.Regexp(t, `│\s+db-1\s+│\s+db-1-name\s+│\s+postgresql\s+│\s+postgresql-dr-starter-4096\s+│\s+collaborator\s+│\s+running\s+│\s+jane/default\s+│`, output.String())
+		assert.NotContains(t, output.String(), "john/")
+	})
+
+	t.Run("it displays only the project name when the owner username is unknown", func(t *testing.T) {
+		output := &bytes.Buffer{}
+
+		err := render(output, currentUser, []listedDatabase{
+			{database: newDatabase("db-1", "default", scalingo.Owner{Email: currentUser.Email})},
+		})
+
+		require.NoError(t, err)
+		assert.Regexp(t, `│\s+owner\s+│\s+running\s+│\s+default\s+│`, output.String())
+		assert.NotContains(t, output.String(), "/default")
 	})
 
 	t.Run("it renders an empty project cell when the project name is unknown", func(t *testing.T) {
 		output := &bytes.Buffer{}
 
 		err := render(output, currentUser, []listedDatabase{
-			{database: newDatabase("db-1", "", currentUser.Email), organization: acme},
+			{database: newDatabase("db-1", "", john), organization: acme},
 		})
 
 		require.NoError(t, err)
