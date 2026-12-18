@@ -2,6 +2,8 @@
 
 ## To Be Released
 
+## 1.54.0
+
 * feat(collaborators): add members of the organization as collaborators of organization apps with `collaborators-add`
 * feat(collaborators): add the `--limited` flag to `collaborators-add`
 * feat(collaborators): add the `collaborators-candidates` command to list the organization members who can be added to an app, also suggested by the completion of `collaborators-add`
