@@ -2,8 +2,6 @@
 
 ## To Be Released
 
-* fix(logout): revoke the API token instead of deleting it, so that it remains visible as revoked in the account
-
 ## 1.54.0
 
 * feat(collaborators): add members of the organization as collaborators of organization apps with `collaborators-add`
