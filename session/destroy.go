@@ -39,7 +39,7 @@ func DestroyToken(ctx context.Context) error {
 	return nil
 }
 
-// revokeToken deletes the API token on the Auth API. Only the tokens created by the CLI at login have
+// revokeToken revokes the API token on the Auth API. Only the tokens created by the CLI at login have
 // their ID stored locally: tokens provided by the user with `--api-token` and tokens stored by older
 // versions of the CLI are not revoked.
 func revokeToken(ctx context.Context, authenticator *config.CliAuthenticator) error {
@@ -56,7 +56,7 @@ func revokeToken(ctx context.Context, authenticator *config.CliAuthenticator) er
 		return errors.Wrap(ctx, err, "create Scalingo auth client")
 	}
 
-	err = c.TokenDelete(ctx, token.ID)
+	err = c.TokenRevoke(ctx, token.ID)
 	if err != nil {
 		var requestFailedErr *scalingohttp.RequestFailedError
 		// The token has already been revoked
@@ -64,7 +64,7 @@ func revokeToken(ctx context.Context, authenticator *config.CliAuthenticator) er
 			(requestFailedErr.Code == http.StatusNotFound || requestFailedErr.Code == http.StatusUnauthorized) {
 			return nil
 		}
-		return errors.Wrap(ctx, err, "delete API token")
+		return errors.Wrap(ctx, err, "revoke API token")
 	}
 
 	return nil
