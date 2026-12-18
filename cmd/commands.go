@@ -382,6 +382,7 @@ var (
 		// Sessions
 		&LoginCommand,
 		&LogoutCommand,
+		&revokeTokenCommand,
 		&RegionsListCommand,
 		&ConfigCommand,
 		&selfCommand,

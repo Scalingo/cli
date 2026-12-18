@@ -192,6 +192,7 @@ COMMANDS:
      organizations, orgs  List your organizations
      login                Login to Scalingo platform
      logout               Logout from Scalingo
+     tokens-revoke        Revoke an API token
      regions              List available regions
      config               Configure the CLI
      self, whoami         Get the logged in profile

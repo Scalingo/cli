@@ -2,6 +2,8 @@
 
 ## To Be Released
 
+* feat(tokens): add the `tokens-revoke` command to revoke an API token
+
 ## 1.54.0
 
 * feat(collaborators): add members of the organization as collaborators of organization apps with `collaborators-add`
