@@ -46,3 +46,18 @@ type EventDeleteTokenType struct {
 func (ev *EventDeleteTokenType) String() string {
 	return fmt.Sprintf("Token %v deleted", ev.TypeData.TokenName)
 }
+
+type EventRevokeTokenTypeData struct {
+	TokenName string `json:"token_name"`
+	TokenID   string `json:"token_id"`
+}
+
+type EventRevokeTokenType struct {
+	Event
+
+	TypeData EventRevokeTokenTypeData `json:"type_data"`
+}
+
+func (ev *EventRevokeTokenType) String() string {
+	return fmt.Sprintf("Token %v revoked", ev.TypeData.TokenName)
+}

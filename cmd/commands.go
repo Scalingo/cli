@@ -285,6 +285,7 @@ var (
 		&databaseDeleteUser,
 		&databaseCreateUser,
 		&databaseUpdateUserPassword,
+		&databaseResetDefaultPassword,
 
 		// Maintenance
 		&databaseMaintenanceList,

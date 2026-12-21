@@ -162,6 +162,8 @@ func (pev *Event) Specialize() DetailedEvent {
 		e = &EventRegenerateTokenType{Event: ev}
 	case EventDeleteToken:
 		e = &EventDeleteTokenType{Event: ev}
+	case EventRevokeToken:
+		e = &EventRevokeTokenType{Event: ev}
 	case EventTfaEnabled:
 		e = &EventTfaEnabledType{Event: ev}
 	case EventTfaDisabled:

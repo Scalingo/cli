@@ -45,7 +45,7 @@ func GetAddonUUIDFromType(ctx context.Context, app, addonTypeOrUUID string) (str
 	}
 
 	for _, addon := range addons {
-		if strings.EqualFold(addonType, addon.AddonProvider.Name) {
+		if strings.EqualFold(addonType, addon.AddonProvider.Name) || strings.EqualFold(addonTypeOrUUID, addon.AddonProvider.Name) {
 			return addon.ID, nil
 		}
 	}

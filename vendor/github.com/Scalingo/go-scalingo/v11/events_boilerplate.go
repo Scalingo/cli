@@ -303,6 +303,10 @@ func (e *EventDeleteTokenType) TypeDataPtr() any {
 	return &e.TypeData
 }
 
+func (e *EventRevokeTokenType) TypeDataPtr() any {
+	return &e.TypeData
+}
+
 func (e *EventTfaEnabledType) TypeDataPtr() any {
 	return &e.TypeData
 }

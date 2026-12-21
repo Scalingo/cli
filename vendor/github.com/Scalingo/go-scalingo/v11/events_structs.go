@@ -149,6 +149,7 @@ const (
 	EventNewToken                        EventTypeName = "new_token"
 	EventRegenerateToken                 EventTypeName = "regenerate_token"
 	EventDeleteToken                     EventTypeName = "delete_token"
+	EventRevokeToken                     EventTypeName = "revoke_token"
 	EventTfaEnabled                      EventTypeName = "tfa_enabled"
 	EventTfaDisabled                     EventTypeName = "tfa_disabled"
 	EventLoginSuccess                    EventTypeName = "login_success"
