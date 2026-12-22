@@ -138,6 +138,8 @@ func (pev *Event) Specialize() DetailedEvent {
 		e = &EventStartRegionMigrationType{Event: ev}
 	case EventRedisToValkeyMigrationCompleted:
 		e = &EventRedisToValkeyMigrationCompletedType{Event: ev}
+	case EventDatabaseDefaultPasswordReset:
+		e = &EventDatabaseDefaultPasswordResetType{Event: ev}
 	case EventNewLogDrain:
 		e = &EventNewLogDrainType{Event: ev}
 	case EventDeleteLogDrain:

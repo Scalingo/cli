@@ -137,6 +137,7 @@ const (
 	EventAddonUpdated                    EventTypeName = "addon_updated"
 	EventStartRegionMigration            EventTypeName = "start_region_migration"
 	EventRedisToValkeyMigrationCompleted EventTypeName = "redis_to_valkey_migration_completed"
+	EventDatabaseDefaultPasswordReset    EventTypeName = "database_default_password_reset"
 	EventNewLogDrain                     EventTypeName = "new_log_drain"
 	EventDeleteLogDrain                  EventTypeName = "delete_log_drain"
 	EventNewAddonLogDrain                EventTypeName = "new_addon_log_drain"
@@ -729,6 +730,22 @@ type EventStartRegionMigrationType struct {
 
 func (ev *EventStartRegionMigrationType) String() string {
 	return fmt.Sprintf("Application region migration started from %s to %s/%s", ev.TypeData.Source, ev.TypeData.Destination, ev.TypeData.DstAppName)
+}
+
+type EventDatabaseDefaultPasswordResetTypeData struct {
+	AddonID    string `json:"addon_id"`
+	AddonName  string `json:"addon_name"`
+	DatabaseID string `json:"database_id"`
+}
+
+type EventDatabaseDefaultPasswordResetType struct {
+	Event
+
+	TypeData EventDatabaseDefaultPasswordResetTypeData `json:"type_data"`
+}
+
+func (ev *EventDatabaseDefaultPasswordResetType) String() string {
+	return fmt.Sprintf("Default password reset for %s database %s", ev.TypeData.AddonName, ev.TypeData.DatabaseID)
 }
 
 type EventRedisToValkeyMigrationCompletedTypeData struct {

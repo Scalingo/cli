@@ -362,6 +362,7 @@ func (c *Client) DatabaseResetDefaultPassword(ctx context.Context, app, addonID 
 	if res.Op.ID == "" {
 		return "", errors.New(ctx, "missing database reset operation ID")
 	}
+
 	return res.Op.ID, nil
 }
 

@@ -18,8 +18,9 @@ func (ev *EventNewTokenType) String() string {
 }
 
 type EventRegenerateTokenTypeData struct {
-	TokenName string `json:"token_name"`
-	TokenID   string `json:"token_id"`
+	TokenName  string `json:"token_name"`
+	TokenID    string `json:"token_id"`
+	NewTokenID string `json:"new_token_id,omitempty"`
 }
 
 type EventRegenerateTokenType struct {
