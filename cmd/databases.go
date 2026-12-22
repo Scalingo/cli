@@ -259,7 +259,7 @@ Only available on ` + fmt.Sprintf("%s", dbUsers.SupportedAddons),
 	databaseResetDefaultPassword = cli.Command{
 		Name:     "database-reset-default-password",
 		Category: "Addons",
-		Usage:    "Start a default database password reset",
+		Usage:    "Reset the default database password",
 		Flags:    []cli.Flag{&appFlag, &addonFlag, databaseFlag()},
 		Description: CommandDescription{
 			Description: "Rotate the default password. Redis and Valkey restart during the reset.",
