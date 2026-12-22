@@ -3,6 +3,7 @@
 ## To Be Released
 
 * feat(databases): add `database-reset-default-password` to rotate the default database password
+
 ## 1.54.0
 
 * feat(collaborators): add members of the organization as collaborators of organization apps with `collaborators-add`
