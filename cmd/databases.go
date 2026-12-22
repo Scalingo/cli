@@ -260,18 +260,29 @@ Only available on ` + fmt.Sprintf("%s", dbUsers.SupportedAddons),
 		Name:     "database-reset-default-password",
 		Category: "Addons",
 		Usage:    "Start a default database password reset",
-		Flags:    []cli.Flag{&appFlag, &addonFlag},
+		Flags:    []cli.Flag{&appFlag, &addonFlag, databaseFlag()},
 		Description: CommandDescription{
 			Description: "Rotate the default password. Redis and Valkey restart during the reset.",
-			Examples:    []string{"scalingo --app my-app --addon postgresql database-reset-default-password"},
+			Examples: []string{
+				"scalingo --app my-app --addon postgresql database-reset-default-password",
+				"scalingo --database my-db database-reset-default-password",
+			},
 		}.Render(),
 		Action: func(ctx context.Context, c *cli.Command) error {
 			if c.NArg() != 0 {
 				return errors.New(ctx, "this command takes no arguments")
 			}
-			app := detect.CurrentApp(ctx, c)
-			utils.CheckForConsent(ctx, app, utils.ConsentTypeDBs)
-			return db.ResetDefaultPassword(ctx, app, addonUUIDFromFlags(ctx, c, app, true))
+			database := detect.ExtractDatabaseNameFromCommandLineOrEnv(c)
+			if database != "" {
+				for _, command := range c.Lineage() {
+					if command.IsSet("app") || command.IsSet("addon") {
+						return errors.New(ctx, "cannot combine --database with --app or --addon")
+					}
+				}
+			}
+			resource := detect.GetCurrentResource(ctx, c)
+			utils.CheckForConsent(ctx, resource, utils.ConsentTypeDBs)
+			return db.ResetDefaultPassword(ctx, resource, addonUUIDFromFlags(ctx, c, resource, true))
 		},
 	}
 	databaseUpdateUserPassword = cli.Command{
