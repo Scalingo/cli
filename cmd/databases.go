@@ -272,14 +272,6 @@ Only available on ` + fmt.Sprintf("%s", dbUsers.SupportedAddons),
 			if c.NArg() != 0 {
 				return errors.New(ctx, "this command takes no arguments")
 			}
-			database := detect.ExtractDatabaseNameFromCommandLineOrEnv(c)
-			if database != "" {
-				for _, command := range c.Lineage() {
-					if command.IsSet("app") || command.IsSet("addon") {
-						return errors.New(ctx, "cannot combine --database with --app or --addon")
-					}
-				}
-			}
 			resource := detect.GetCurrentResource(ctx, c)
 			utils.CheckForConsent(ctx, resource, utils.ConsentTypeDBs)
 			return db.ResetDefaultPassword(ctx, resource, addonUUIDFromFlags(ctx, c, resource, true))
