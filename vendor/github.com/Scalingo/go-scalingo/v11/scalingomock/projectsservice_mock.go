@@ -51,6 +51,21 @@ func (mr *MockProjectsServiceMockRecorder) ProjectAdd(ctx, params any) *gomock.C
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ProjectAdd", reflect.TypeOf((*MockProjectsService)(nil).ProjectAdd), ctx, params)
 }
 
+// ProjectAssociateOrganization mocks base method.
+func (m *MockProjectsService) ProjectAssociateOrganization(ctx context.Context, projectID, organizationID string) (scalingo.Project, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "ProjectAssociateOrganization", ctx, projectID, organizationID)
+	ret0, _ := ret[0].(scalingo.Project)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// ProjectAssociateOrganization indicates an expected call of ProjectAssociateOrganization.
+func (mr *MockProjectsServiceMockRecorder) ProjectAssociateOrganization(ctx, projectID, organizationID any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ProjectAssociateOrganization", reflect.TypeOf((*MockProjectsService)(nil).ProjectAssociateOrganization), ctx, projectID, organizationID)
+}
+
 // ProjectDelete mocks base method.
 func (m *MockProjectsService) ProjectDelete(ctx context.Context, projectID string) error {
 	m.ctrl.T.Helper()
@@ -63,6 +78,21 @@ func (m *MockProjectsService) ProjectDelete(ctx context.Context, projectID strin
 func (mr *MockProjectsServiceMockRecorder) ProjectDelete(ctx, projectID any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ProjectDelete", reflect.TypeOf((*MockProjectsService)(nil).ProjectDelete), ctx, projectID)
+}
+
+// ProjectDissociateOrganization mocks base method.
+func (m *MockProjectsService) ProjectDissociateOrganization(ctx context.Context, projectID string) (scalingo.Project, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "ProjectDissociateOrganization", ctx, projectID)
+	ret0, _ := ret[0].(scalingo.Project)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// ProjectDissociateOrganization indicates an expected call of ProjectDissociateOrganization.
+func (mr *MockProjectsServiceMockRecorder) ProjectDissociateOrganization(ctx, projectID any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ProjectDissociateOrganization", reflect.TypeOf((*MockProjectsService)(nil).ProjectDissociateOrganization), ctx, projectID)
 }
 
 // ProjectGet mocks base method.

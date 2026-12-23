@@ -1,4 +1,4 @@
-# Scalingo-CLI v1.53.0
+# Scalingo-CLI v1.54.0
 
 ![publish workflow](https://github.com/Scalingo/cli/actions/workflows/publish.yml/badge.svg)
 
@@ -56,7 +56,7 @@ USAGE:
    scalingo [global options] command [command options] [arguments...]
 
 VERSION:
-   1.53.0
+   1.54.0
 
 AUTHOR:
    {Scalingo Team hello@scalingo.com}
@@ -139,10 +139,11 @@ COMMANDS:
      changelog  Show the Scalingo CLI changelog from last version
 
    Collaborators:
-     collaborators         List the collaborators of an application
-     collaborators-add     Invite someone to work on an application
-     collaborators-remove  Revoke permission to collaborate on an application
-     collaborators-update  Update a collaborator from an application
+     collaborators             List the collaborators of an application
+     collaborators-candidates  List the organization members who can be added as collaborators of an application
+     collaborators-add         Add or invite someone to work on an application
+     collaborators-remove      Revoke permission to collaborate on an application
+     collaborators-update      Update a collaborator from an application
 
    Cron Tasks:
      cron-tasks  List the cron tasks of an application
@@ -289,12 +290,12 @@ the commit for the version bump.
 
 ```bash
 git checkout <base commit ID>
-git checkout -b v1.53.0
+git checkout -b v1.54.0
 git cherry-pick -m 1 <commit ID number 1>
 git cherry-pick -m 1 <commit ID number 2>
 ...
 git cherry-pick -m 1 <commit ID number X>
-git push --set-upstream origin v1.53.0
+git push --set-upstream origin v1.54.0
 ```
 
 ### New Version Bump
@@ -309,7 +310,7 @@ Bump new version number in:
 And commit these changes:
 
 ```bash
-version="1.53.0"
+version="1.54.0"
 
 git switch --create release/${version}
 git add CHANGELOG.md README.md VERSION config/version.go
@@ -339,6 +340,6 @@ It serves as cache between GitHub and our customers for a more efficient check o
 
 You can now update the [changelog](https://doc.scalingo.com/changelog) and tweet about it!
 
-> [Changelog] CLI - Release of version 1.53.0 https://cli.scalingo.com - More news at https://changelog.scalingo.com #cli #paas #changelog #bugfix
+> [Changelog] CLI - Release of version 1.54.0 https://cli.scalingo.com - More news at https://changelog.scalingo.com #cli #paas #changelog #bugfix
 
 Add in a tweets thread the changelog of this new version.

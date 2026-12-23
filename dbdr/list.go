@@ -9,6 +9,7 @@ import (
 
 	"github.com/Scalingo/cli/config"
 	"github.com/Scalingo/cli/io"
+	"github.com/Scalingo/cli/projects"
 	"github.com/Scalingo/cli/utils"
 	"github.com/Scalingo/go-scalingo/v11"
 	"github.com/Scalingo/go-utils/errors/v3"
@@ -87,9 +88,9 @@ func render(w stdio.Writer, currentUser *scalingo.User, databases []listedDataba
 	for _, listed := range databases {
 		db := listed.database
 		role := utils.AppRole(currentUser, &db.App)
-		organizationSlug := ""
+		projectScope := db.App.Owner.Username
 		if listed.organization != nil {
-			organizationSlug = listed.organization.Slug
+			projectScope = listed.organization.Slug
 		}
 
 		_ = t.Append([]string{
@@ -99,7 +100,7 @@ func render(w stdio.Writer, currentUser *scalingo.User, databases []listedDataba
 			db.Plan,
 			string(role),
 			string(db.Database.Status),
-			utils.OrganizationProjectLabel(organizationSlug, db.App.Project.Name),
+			projects.Label(projectScope, db.App.Project.Name),
 		})
 	}
 

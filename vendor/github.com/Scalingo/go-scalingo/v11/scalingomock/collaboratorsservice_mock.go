@@ -51,6 +51,21 @@ func (mr *MockCollaboratorsServiceMockRecorder) CollaboratorAdd(ctx, app, params
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "CollaboratorAdd", reflect.TypeOf((*MockCollaboratorsService)(nil).CollaboratorAdd), ctx, app, params)
 }
 
+// CollaboratorCandidatesList mocks base method.
+func (m *MockCollaboratorsService) CollaboratorCandidatesList(ctx context.Context, app string) ([]scalingo.CollaboratorCandidate, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "CollaboratorCandidatesList", ctx, app)
+	ret0, _ := ret[0].([]scalingo.CollaboratorCandidate)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// CollaboratorCandidatesList indicates an expected call of CollaboratorCandidatesList.
+func (mr *MockCollaboratorsServiceMockRecorder) CollaboratorCandidatesList(ctx, app any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "CollaboratorCandidatesList", reflect.TypeOf((*MockCollaboratorsService)(nil).CollaboratorCandidatesList), ctx, app)
+}
+
 // CollaboratorRemove mocks base method.
 func (m *MockCollaboratorsService) CollaboratorRemove(ctx context.Context, app, collaboratorID string) error {
 	m.ctrl.T.Helper()

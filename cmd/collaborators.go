@@ -42,15 +42,54 @@ var (
 		},
 	}
 
+	collaboratorsCandidatesCommand = cli.Command{
+		Name:     "collaborators-candidates",
+		Category: "Collaborators",
+		Usage:    "List the organization members who can be added as collaborators of an application",
+		Flags:    []cli.Flag{&appFlag, databaseFlag()},
+		Description: CommandDescription{
+			Description: "List the members of the organization of an application who can be added as collaborators with collaborators-add. Only available for applications of an organization",
+			Examples:    []string{"scalingo --app my-app collaborators-candidates"},
+		}.Render(),
+		Action: func(ctx context.Context, c *cli.Command) error {
+			currentResource := detect.GetCurrentResource(ctx, c)
+			if c.Args().Len() != 0 {
+				err := cli.ShowCommandHelp(ctx, c, "collaborators-candidates")
+				if err != nil {
+					errorQuit(ctx, err)
+				}
+
+				return nil
+			}
+
+			err := collaborators.ListCandidates(ctx, currentResource)
+			if err != nil {
+				errorQuit(ctx, err)
+			}
+
+			return nil
+		},
+		ShellComplete: func(_ context.Context, c *cli.Command) {
+			_ = autocomplete.CmdFlagsAutoComplete(c, "collaborators-candidates")
+		},
+	}
+
 	collaboratorsAddCommand = cli.Command{
 		Name:      "collaborators-add",
 		Category:  "Collaborators",
-		Usage:     "Invite someone to work on an application",
+		Usage:     "Add or invite someone to work on an application",
 		ArgsUsage: "email",
-		Flags:     []cli.Flag{&appFlag, databaseFlag()},
+		Flags: []cli.Flag{
+			&appFlag,
+			databaseFlag(),
+			&cli.BoolFlag{Name: "limited", Value: false, Usage: "Add the collaborator with the limited role"},
+		},
 		Description: CommandDescription{
-			Description: "Invite someone to collaborate on an application, an invitation will be sent to the given email",
-			Examples:    []string{"scalingo --app my-app collaborators-add user@example.com"},
+			Description: "Invite someone to collaborate on an application, an invitation will be sent to the given email. On an application of an organization, the email must belong to a member of the organization, who is added directly without invitation",
+			Examples: []string{
+				"scalingo --app my-app collaborators-add user@example.com",
+				"scalingo --app my-app collaborators-add --limited user@example.com",
+			},
 		}.Render(),
 		Action: func(ctx context.Context, c *cli.Command) error {
 			currentResource := detect.GetCurrentResource(ctx, c)
@@ -64,7 +103,7 @@ var (
 			}
 
 			utils.CheckForConsent(ctx, currentResource, utils.ConsentTypeContainers)
-			err := collaborators.Add(ctx, currentResource, scalingo.CollaboratorAddParams{Email: c.Args().First(), IsLimited: false})
+			err := collaborators.Add(ctx, currentResource, scalingo.CollaboratorAddParams{Email: c.Args().First(), IsLimited: c.Bool("limited")})
 			if err != nil {
 				errorQuit(ctx, err)
 			}

@@ -12,7 +12,7 @@ import (
 	"github.com/Scalingo/go-scalingo/v11/scalingomock"
 )
 
-func TestOrganizationProjectSlug(t *testing.T) {
+func TestSlug(t *testing.T) {
 	acme := scalingo.Organization{ID: "org-acme", Slug: "acme", Name: "Acme Corp"}
 	globex := scalingo.Organization{ID: "org-globex", Slug: "globex", Name: "Globex Inc"}
 
@@ -41,10 +41,23 @@ func TestOrganizationProjectSlug(t *testing.T) {
 			projectID:    "",
 			expectations: func(_ context.Context, _ *scalingomock.MockAPI) {},
 		},
-		"it does not list organizations for a personal project": {
+		"it returns the owner username and the project name of a personal project without listing organizations": {
 			projectID: "pr-3",
 			expectations: func(ctx context.Context, client *scalingomock.MockAPI) {
-				client.EXPECT().ProjectGet(ctx, "pr-3").Return(scalingo.Project{ID: "pr-3", Name: "default", Default: true}, nil)
+				client.EXPECT().ProjectGet(ctx, "pr-3").Return(scalingo.Project{ID: "pr-3", Name: "default", Default: true, Owner: scalingo.Owner{Username: "john"}}, nil)
+			},
+			expectedSlug: "john/default",
+		},
+		"it returns an empty string when the owner username of a personal project is unknown": {
+			projectID: "pr-8",
+			expectations: func(ctx context.Context, client *scalingomock.MockAPI) {
+				client.EXPECT().ProjectGet(ctx, "pr-8").Return(scalingo.Project{ID: "pr-8", Name: "default"}, nil)
+			},
+		},
+		"it returns an empty string without listing organizations when the project has no name": {
+			projectID: "pr-9",
+			expectations: func(ctx context.Context, client *scalingomock.MockAPI) {
+				client.EXPECT().ProjectGet(ctx, "pr-9").Return(scalingo.Project{ID: "pr-9", OrganizationID: acme.ID}, nil)
 			},
 		},
 		"it returns an empty string when the organization is not found": {
@@ -82,7 +95,7 @@ func TestOrganizationProjectSlug(t *testing.T) {
 			client := scalingomock.NewMockAPI(gomock.NewController(t))
 			test.expectations(ctx, client)
 
-			slug := OrganizationProjectSlug(ctx, client, test.projectID)
+			slug := Slug(ctx, client, test.projectID)
 
 			assert.Equal(t, test.expectedSlug, slug)
 		})

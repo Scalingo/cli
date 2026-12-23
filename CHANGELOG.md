@@ -4,6 +4,16 @@
 
 * fix(dbdr): allow database commands to resolve databases by name or ID
 
+## 1.54.0
+
+* feat(collaborators): add members of the organization as collaborators of organization apps with `collaborators-add`
+* feat(collaborators): add the `--limited` flag to `collaborators-add`
+* feat(collaborators): add the `collaborators-candidates` command to list the organization members who can be added to an app, also suggested by the completion of `collaborators-add`
+* chore(deps): update go-scalingo to v11.13.0
+* feat(organizations): add the `--no-organization` flag to `projects-update` to move a project of an organization back to the personal account of its owner
+* feat(organizations): add the `--organization` flag to `projects-update` to move a personal project into an organization from its slug
+* fix(projects): display personal projects as `<ownerUsername>/<projectName>` in the confirmation of `create` and `database-create` and in the `databases` command, consistently with the `apps` command
+
 ## 1.53.0
 
 * feat(organizations): list the apps and the databases of your organizations in the `apps` and `databases` commands, with their project displayed as `<organizationSlug>/<projectName>`

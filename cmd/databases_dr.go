@@ -23,7 +23,7 @@ var (
 		Usage:    "List databases Dedicated Resources you own or collaborate on",
 		Flags:    []cli.Flag{databaseFlag()},
 		Description: CommandDescription{
-			Description: "List databases Dedicated Resources across your personal space and organizations. For organization databases, the PROJECT column shows <organizationSlug>/<projectName>.",
+			Description: "List databases Dedicated Resources across your personal space and organizations. The PROJECT column shows <ownerUsername>/<projectName> for personal projects and <organizationSlug>/<projectName> for organization projects.",
 			SeeAlso:     []string{"database-info", "database-create", "database-upgrade", "database-destroy"},
 		}.Render(),
 		Action: func(ctx context.Context, _ *cli.Command) error {

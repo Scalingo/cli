@@ -711,6 +711,21 @@ func (mr *MockAPIMockRecorder) CollaboratorAdd(ctx, app, params any) *gomock.Cal
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "CollaboratorAdd", reflect.TypeOf((*MockAPI)(nil).CollaboratorAdd), ctx, app, params)
 }
 
+// CollaboratorCandidatesList mocks base method.
+func (m *MockAPI) CollaboratorCandidatesList(ctx context.Context, app string) ([]scalingo.CollaboratorCandidate, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "CollaboratorCandidatesList", ctx, app)
+	ret0, _ := ret[0].([]scalingo.CollaboratorCandidate)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// CollaboratorCandidatesList indicates an expected call of CollaboratorCandidatesList.
+func (mr *MockAPIMockRecorder) CollaboratorCandidatesList(ctx, app any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "CollaboratorCandidatesList", reflect.TypeOf((*MockAPI)(nil).CollaboratorCandidatesList), ctx, app)
+}
+
 // CollaboratorRemove mocks base method.
 func (m *MockAPI) CollaboratorRemove(ctx context.Context, app, collaboratorID string) error {
 	m.ctrl.T.Helper()
@@ -1607,6 +1622,21 @@ func (mr *MockAPIMockRecorder) ProjectAdd(ctx, params any) *gomock.Call {
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ProjectAdd", reflect.TypeOf((*MockAPI)(nil).ProjectAdd), ctx, params)
 }
 
+// ProjectAssociateOrganization mocks base method.
+func (m *MockAPI) ProjectAssociateOrganization(ctx context.Context, projectID, organizationID string) (scalingo.Project, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "ProjectAssociateOrganization", ctx, projectID, organizationID)
+	ret0, _ := ret[0].(scalingo.Project)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// ProjectAssociateOrganization indicates an expected call of ProjectAssociateOrganization.
+func (mr *MockAPIMockRecorder) ProjectAssociateOrganization(ctx, projectID, organizationID any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ProjectAssociateOrganization", reflect.TypeOf((*MockAPI)(nil).ProjectAssociateOrganization), ctx, projectID, organizationID)
+}
+
 // ProjectDelete mocks base method.
 func (m *MockAPI) ProjectDelete(ctx context.Context, projectID string) error {
 	m.ctrl.T.Helper()
@@ -1619,6 +1649,21 @@ func (m *MockAPI) ProjectDelete(ctx context.Context, projectID string) error {
 func (mr *MockAPIMockRecorder) ProjectDelete(ctx, projectID any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ProjectDelete", reflect.TypeOf((*MockAPI)(nil).ProjectDelete), ctx, projectID)
+}
+
+// ProjectDissociateOrganization mocks base method.
+func (m *MockAPI) ProjectDissociateOrganization(ctx context.Context, projectID string) (scalingo.Project, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "ProjectDissociateOrganization", ctx, projectID)
+	ret0, _ := ret[0].(scalingo.Project)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// ProjectDissociateOrganization indicates an expected call of ProjectDissociateOrganization.
+func (mr *MockAPIMockRecorder) ProjectDissociateOrganization(ctx, projectID any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ProjectDissociateOrganization", reflect.TypeOf((*MockAPI)(nil).ProjectDissociateOrganization), ctx, projectID)
 }
 
 // ProjectGet mocks base method.

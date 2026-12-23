@@ -1,3 +1,3 @@
 package scalingo
 
-var Version = "11.11.0"
+var Version = "11.13.0"

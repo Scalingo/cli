@@ -3,6 +3,7 @@ package scalingo
 import (
 	"context"
 
+	httpclient "github.com/Scalingo/go-scalingo/v11/http"
 	"github.com/Scalingo/go-utils/errors/v3"
 )
 
@@ -19,6 +20,7 @@ type CollaboratorsService interface {
 	CollaboratorAdd(ctx context.Context, app string, params CollaboratorAddParams) (Collaborator, error)
 	CollaboratorRemove(ctx context.Context, app, collaboratorID string) error
 	CollaboratorUpdate(ctx context.Context, app, collaboratorID string, params CollaboratorUpdateParams) (Collaborator, error)
+	CollaboratorCandidatesList(ctx context.Context, app string) ([]CollaboratorCandidate, error)
 }
 
 var _ CollaboratorsService = (*Client)(nil)
@@ -41,8 +43,19 @@ type CollaboratorRes struct {
 	Collaborator Collaborator `json:"collaborator"`
 }
 
+type CollaboratorCandidate struct {
+	ID       string `json:"id"`
+	Username string `json:"username"`
+	Email    string `json:"email"`
+}
+
+type CollaboratorCandidatesRes struct {
+	Candidates []CollaboratorCandidate `json:"candidates"`
+}
+
 type CollaboratorAddParams struct {
 	Email     string `json:"email"`
+	UserID    string `json:"user_id,omitempty"`
 	IsLimited bool   `json:"is_limited"`
 }
 
@@ -91,4 +104,15 @@ func (c *Client) CollaboratorUpdate(ctx context.Context, app, collaboratorID str
 		return Collaborator{}, errors.Wrap(ctx, err, "update collaborator")
 	}
 	return collaboratorRes.Collaborator, nil
+}
+
+func (c *Client) CollaboratorCandidatesList(ctx context.Context, app string) ([]CollaboratorCandidate, error) {
+	var res CollaboratorCandidatesRes
+	err := c.ScalingoAPI().DoRequest(ctx, &httpclient.APIRequest{
+		Endpoint: "/apps/" + app + "/collaborators/candidates",
+	}, &res)
+	if err != nil {
+		return nil, errors.Wrap(ctx, err, "list collaborator candidates")
+	}
+	return res.Candidates, nil
 }

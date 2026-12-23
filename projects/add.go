@@ -34,20 +34,11 @@ func Add(ctx context.Context, params scalingo.ProjectAddParams, organizationSlug
 // createProject resolves the organization slug to its ID with a single organizations read, then creates the project.
 func createProject(ctx context.Context, client scalingo.API, params scalingo.ProjectAddParams, organizationSlug string) (scalingo.Project, error) {
 	if organizationSlug != "" {
-		organizations, err := client.OrganizationsList(ctx)
+		organizationID, err := organizationIDFromSlug(ctx, client, organizationSlug)
 		if err != nil {
-			return scalingo.Project{}, errors.Wrap(ctx, err, "list organizations")
+			return scalingo.Project{}, errors.Wrap(ctx, err, "resolve organization slug")
 		}
-
-		for _, organization := range organizations {
-			if organization.Slug == organizationSlug {
-				params.OrganizationID = organization.ID
-				break
-			}
-		}
-		if params.OrganizationID == "" {
-			return scalingo.Project{}, errors.Newf(ctx, "organization %q not found", organizationSlug)
-		}
+		params.OrganizationID = organizationID
 	}
 
 	project, err := client.ProjectAdd(ctx, params)
