@@ -2,6 +2,8 @@
 
 ## To Be Released
 
+* fix(cli): return a nonzero exit status for unknown commands
+
 ## 1.54.0
 
 * feat(collaborators): add members of the organization as collaborators of organization apps with `collaborators-add`
