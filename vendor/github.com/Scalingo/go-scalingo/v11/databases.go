@@ -14,6 +14,7 @@ import (
 // database addon configuration updates
 type DatabasesService interface {
 	DatabaseShow(ctx context.Context, app, addonID string) (Database, error)
+	DatabaseResetDefaultPassword(ctx context.Context, app, addonID string) (string, error)
 	DatabaseEnableFeature(ctx context.Context, app, addonID, feature string) (DatabaseEnableFeatureResponse, error)
 	DatabaseDisableFeature(ctx context.Context, app, addonID, feature string) (DatabaseDisableFeatureResponse, error)
 	DatabaseUpdatePeriodicBackupsConfig(ctx context.Context, app, addonID string, params DatabaseUpdatePeriodicBackupsConfigParams) (Database, error)
@@ -344,6 +345,25 @@ type databaseRestorePITRPayload struct {
 // databaseRestorePITRRes is the response body of database PITR restore.
 type databaseRestorePITRRes struct {
 	Operation Operation `json:"operation"`
+}
+
+// DatabaseResetDefaultPassword schedules a password rotation and returns its operation ID.
+func (c *Client) DatabaseResetDefaultPassword(ctx context.Context, app, addonID string) (string, error) {
+	var res OperationResponse
+	req := &httpclient.APIRequest{
+		Method:   http.MethodPost,
+		Endpoint: "/" + databasesResource + "/" + addonID + "/reset_default_password",
+		Expected: httpclient.Statuses{http.StatusAccepted},
+	}
+	err := c.DBAPI(app, addonID).DoRequest(ctx, req, &res)
+	if err != nil {
+		return "", err
+	}
+	if res.Op.ID == "" {
+		return "", errors.New(ctx, "missing database reset operation ID")
+	}
+
+	return res.Op.ID, nil
 }
 
 // DatabaseRestorePITR asks for a PITR restore of the given addon/database.
