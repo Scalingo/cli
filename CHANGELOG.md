@@ -3,6 +3,7 @@
 ## To Be Released
 
 * fix(cli): return a nonzero exit status for unknown commands
+* feat(databases): add `database-reset-default-password` to rotate the default database password
 
 ## 1.54.0
 

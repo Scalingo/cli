@@ -255,6 +255,10 @@ func (e *EventRedisToValkeyMigrationCompletedType) TypeDataPtr() any {
 	return &e.TypeData
 }
 
+func (e *EventDatabaseDefaultPasswordResetType) TypeDataPtr() any {
+	return &e.TypeData
+}
+
 func (e *EventNewLogDrainType) TypeDataPtr() any {
 	return &e.TypeData
 }
@@ -300,6 +304,10 @@ func (e *EventRegenerateTokenType) TypeDataPtr() any {
 }
 
 func (e *EventDeleteTokenType) TypeDataPtr() any {
+	return &e.TypeData
+}
+
+func (e *EventRevokeTokenType) TypeDataPtr() any {
 	return &e.TypeData
 }
 
