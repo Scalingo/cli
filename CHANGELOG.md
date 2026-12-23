@@ -3,6 +3,7 @@
 ## To Be Released
 
 * fix(dbdr): allow database commands to resolve databases by name or ID
+* feat(databases): add `database-reset-default-password` to rotate the default database password
 
 ## 1.54.0
 

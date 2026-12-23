@@ -99,24 +99,19 @@ func GetCurrentResourceAndDatabase(ctx context.Context, c *cli.Command) (string,
 		return CurrentApp(ctx, c), ""
 	}
 
+	if ExtractDatabaseNameFromCommandLineOrEnv(c) != "" {
+		for _, command := range c.Lineage() {
+			if command.IsSet("app") || command.IsSet("addon") {
+				io.Error("You can't use --database with --app or --addon.")
+				os.Exit(1)
+			}
+		}
+	}
+
 	currentApp := extractAppName(ctx, c)
 	currentDatabase, databaseUUID, err := currentDatabaseNameAndUUID(ctx, c)
 	if err != nil && !errors.Is(err, errDatabaseNotFound) {
 		io.Error(err)
-		os.Exit(1)
-	}
-
-	// Check if --app flag is set explicitly
-	var appFlagSet bool
-	for _, cliContext := range c.Lineage() {
-		if cliContext.IsSet("app") {
-			appFlagSet = true
-			break
-		}
-	}
-
-	if appFlagSet && currentDatabase != "" && databaseUUID != "" {
-		io.Error("You can't use --app and --database flags together.")
 		os.Exit(1)
 	}
 
