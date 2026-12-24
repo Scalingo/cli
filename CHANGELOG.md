@@ -3,6 +3,10 @@
 ## To Be Released
 
 * fix(install): show changelogs since the previously installed version
+
+## 1.55.0
+
+* fix(deploy): use source IDs for uploaded archive and WAR deployments
 * feat(databases): add `database-reset-default-password` to rotate the default database password
 
 ## 1.54.0

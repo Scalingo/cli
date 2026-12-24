@@ -2,8 +2,10 @@ package http
 
 import (
 	"context"
+	"encoding/json"
 	stderrors "errors"
 	"fmt"
+	"io"
 	"net/http"
 	"strings"
 
@@ -165,6 +167,8 @@ func NewRequestFailedError(ctx context.Context, res *http.Response, req *APIRequ
 			return err
 		}
 		return &RequestFailedError{Code: res.StatusCode, APIError: conflictErr, Req: req}
+	case http.StatusGone: // 410
+		return responseMessageError(ctx, res, req, "the requested resource is no longer available")
 	case http.StatusUnprocessableEntity: // 422
 		var unprocessableError UnprocessableEntity
 		body, err := parseJSON(ctx, res, &unprocessableError)
@@ -185,10 +189,22 @@ func NewRequestFailedError(ctx context.Context, res *http.Response, req *APIRequ
 	case http.StatusInternalServerError: // 500
 		return &RequestFailedError{Code: res.StatusCode, APIError: errors.New(ctx, "server internal error - our team has been notified"), Req: req}
 	case http.StatusServiceUnavailable: // 503
-		return &RequestFailedError{Code: res.StatusCode, APIError: errors.New(ctx, "upstream provider returned an error, please retry later"), Req: req}
+		return responseMessageError(ctx, res, req, "upstream provider returned an error, please retry later")
 	default:
 		return &RequestFailedError{Code: res.StatusCode, APIError: fmt.Errorf("invalid status from server: %v", res.Status), Req: req}
 	}
+}
+
+func responseMessageError(ctx context.Context, res *http.Response, req *APIRequest, fallback string) *RequestFailedError {
+	const maxErrorBodySize = 4 * 1024
+
+	var apiErr APIError
+	err := json.NewDecoder(io.LimitReader(res.Body, maxErrorBodySize)).Decode(&apiErr)
+	if err == nil && apiErr.Error != "" {
+		fallback = apiErr.Error
+	}
+
+	return &RequestFailedError{Code: res.StatusCode, APIError: errors.New(ctx, fallback), Req: req}
 }
 
 func (err *RequestFailedError) Error() string {
