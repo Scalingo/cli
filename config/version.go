@@ -1,3 +1,3 @@
 package config
 
-var Version = "1.54.0"
+var Version = "1.55.0"
