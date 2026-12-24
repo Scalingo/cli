@@ -338,11 +338,11 @@ func parseScheduleAtFlag(flag string) (int, *time.Location, error) {
 	scheduleAtTimezone := s[1]
 
 	// If client writes "4:00" or "4h00", we only want to keep "4" in scheduleAtTime
-	re := regexp.MustCompile(`([:hH].*)|[0]+`)
+	re := regexp.MustCompile(`[:hH].*`)
 	scheduleAtTime = re.ReplaceAllString(scheduleAtTime, "")
 
 	scheduleAtHour, err = strconv.Atoi(scheduleAtTime)
-	if err != nil {
+	if err != nil || scheduleAtHour < 0 || scheduleAtHour > 23 {
 		validationError = validationError.Set("schedule-at", "first field must be a digit representing the hour")
 		return -1, nil, validationError.Build()
 	}
