@@ -2,6 +2,8 @@
 
 ## To Be Released
 
+* fix(cli): return a nonzero exit status for unknown commands
+
 ## 1.55.0
 
 * fix(deploy): use source IDs for uploaded archive and WAR deployments
