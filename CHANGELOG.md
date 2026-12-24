@@ -3,6 +3,10 @@
 ## To Be Released
 
 * fix(dbdr): allow database commands to resolve databases by name or ID
+
+## 1.55.0
+
+* fix(deploy): use source IDs for uploaded archive and WAR deployments
 * feat(databases): add `database-reset-default-password` to rotate the default database password
 
 ## 1.54.0
