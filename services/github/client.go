@@ -13,6 +13,7 @@ import (
 
 type Client interface {
 	GetLatestRelease(ctx context.Context) (*github.RepositoryRelease, error)
+	ListReleases(ctx context.Context, page int) ([]*github.RepositoryRelease, int, error)
 }
 
 type client struct {
@@ -45,4 +46,12 @@ func (c client) GetLatestRelease(ctx context.Context) (*github.RepositoryRelease
 	}
 
 	return latestRelease, nil
+}
+
+func (c client) ListReleases(ctx context.Context, page int) ([]*github.RepositoryRelease, int, error) {
+	releases, response, err := c.githubRepositoriesService.ListReleases(ctx, "Scalingo", "cli", &github.ListOptions{Page: page, PerPage: 100})
+	if err != nil {
+		return nil, 0, errors.Wrapf(ctx, err, "list Scalingo/cli releases")
+	}
+	return releases, response.NextPage, nil
 }

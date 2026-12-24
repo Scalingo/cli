@@ -2,6 +2,7 @@
 
 ## To Be Released
 
+* fix(install): show changelogs since the previously installed version
 * feat(databases): add `database-reset-default-password` to rotate the default database password
 
 ## 1.54.0
