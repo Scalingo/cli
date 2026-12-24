@@ -2,6 +2,8 @@
 
 ## To Be Released
 
+* fix(dbdr): allow database commands to resolve databases by name or ID
+
 ## 1.55.0
 
 * fix(deploy): use source IDs for uploaded archive and WAR deployments
