@@ -2,6 +2,7 @@
 
 ## To Be Released
 
+* fix(deploy): use source IDs for uploaded archive and WAR deployments
 * feat(databases): add `database-reset-default-password` to rotate the default database password
 
 ## 1.54.0
