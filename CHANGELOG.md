@@ -2,6 +2,8 @@
 
 ## To Be Released
 
+* fix(install): show changelogs since the previously installed version
+
 ## 1.55.0
 
 * fix(deploy): use source IDs for uploaded archive and WAR deployments
