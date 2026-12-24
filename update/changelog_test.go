@@ -49,7 +49,7 @@ func TestReleasesBetween(t *testing.T) {
 		{name: "reverse range", from: "3.0.0", to: "1.0.0", wantErr: true},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
-			got, err := releasesBetween(context.Background(), pages, tc.from, tc.to)
+			got, fromTag, toTag, err := releasesBetween(context.Background(), pages, tc.from, tc.to)
 			if (err != nil) != tc.wantErr {
 				t.Fatalf("releasesBetween() error = %v, want error %v", err, tc.wantErr)
 			}
@@ -59,6 +59,9 @@ func TestReleasesBetween(t *testing.T) {
 			}
 			if !reflect.DeepEqual(tags, tc.want) {
 				t.Fatalf("releasesBetween() = %v, want %v", tags, tc.want)
+			}
+			if tc.name == "multiple pages" && (fromTag != "1.0.0" || toTag != "2.0.0") {
+				t.Fatalf("resolved tags = %q...%q, want %q...%q", fromTag, toTag, "1.0.0", "2.0.0")
 			}
 		})
 	}

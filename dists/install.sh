@@ -213,9 +213,11 @@ main() {
     export DISABLE_UPDATE_CHECKER=true
     status "Here's what's new:\n\n"
     if [ -n "$old_version" ] && [ -n "$new_version" ]; then
-      "$target" changelog --since "$old_version" --to "$new_version" || "$target" changelog
+      if ! "$target" changelog --since "$old_version" --to "$new_version"; then
+        "$target" changelog || true
+      fi
     else
-      "$target" changelog
+      "$target" changelog || true
     fi
   fi
 }
