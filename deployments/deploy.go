@@ -23,32 +23,29 @@ type DeployOpts struct {
 	NoFollow bool
 }
 
-func Deploy(ctx context.Context, app, archivePath, gitRef string, opts DeployOpts) error {
+func Deploy(ctx context.Context, app, archivePath string, gitRef *string, opts DeployOpts) error {
 	client, err := config.ScalingoClient(ctx)
 	if err != nil {
-		return errors.Wrapf(ctx, err, "fail to get Scalingo client")
+		return errors.Wrap(ctx, err, "get Scalingo client")
 	}
 
-	var archiveURL string
-	// If archivePath is a remote resource
+	return deployArchive(ctx, client, app, archivePath, gitRef, opts)
+}
+
+func deployArchive(ctx context.Context, client *scalingo.Client, app, archivePath string, gitRef *string, opts DeployOpts) error {
 	if strings.HasPrefix(archivePath, "http://") || strings.HasPrefix(archivePath, "https://") {
-		archiveURL = archivePath
-	} else { // if archivePath is a file
-		archiveURL, err = uploadArchivePath(ctx, client, archivePath)
-		if err != nil {
-			return errors.Wrapf(ctx, err, "upload archive path")
-		}
+		return createDeployment(ctx, client, app, &scalingo.DeploymentsCreateParams{GitRef: gitRef, SourceURL: archivePath}, opts)
 	}
 
-	params := &scalingo.DeploymentsCreateParams{
-		SourceURL: archiveURL,
+	sourceID, err := uploadArchivePath(ctx, client, archivePath)
+	if err != nil {
+		return errors.Wrap(ctx, err, "upload archive path")
 	}
 
-	// gitRef cannot be anything. It is used in the docker tag image. For example, it cannot
-	// start with a dash
-	if strings.TrimSpace(gitRef) != "" {
-		params.GitRef = &gitRef
-	}
+	return createDeployment(ctx, client, app, &scalingo.DeploymentsCreateParams{GitRef: gitRef, SourceID: sourceID}, opts)
+}
+
+func createDeployment(ctx context.Context, client *scalingo.Client, app string, params *scalingo.DeploymentsCreateParams, opts DeployOpts) error {
 	deployment, err := client.DeploymentsCreate(ctx, app, params)
 	if err != nil {
 		return errors.Wrapf(ctx, err, "create archive deployment")
@@ -86,12 +83,12 @@ func uploadArchivePath(ctx context.Context, client *scalingo.Client, archivePath
 		return "", errors.Wrapf(ctx, err, "stat archive: %v", archivePath)
 	}
 
-	sources, err := client.SourcesCreate(ctx)
+	source, err := createArchiveSource(ctx, client)
 	if err != nil {
-		return "", errors.Wrapf(ctx, err, "create source to upload archive")
+		return "", errors.Wrap(ctx, err, "prepare archive upload")
 	}
 
-	res, err := uploadArchive(ctx, sources.UploadURL, archiveFd, stat.Size())
+	res, err := uploadArchive(ctx, source.UploadURL, archiveFd, stat.Size())
 	if err != nil {
 		return "", errors.Wrapf(ctx, err, "fail to upload archive: %v", archivePath)
 	}
@@ -101,7 +98,19 @@ func uploadArchivePath(ctx context.Context, client *scalingo.Client, archivePath
 		return "", errors.Newf(ctx, "wrong status code after upload %s, body: %s", res.Status, string(body))
 	}
 
-	return sources.DownloadURL, nil
+	return source.ID, nil
+}
+
+func createArchiveSource(ctx context.Context, client *scalingo.Client) (*scalingo.Source, error) {
+	source, err := client.SourcesCreate(ctx)
+	if err != nil {
+		return nil, errors.Wrap(ctx, err, "create archive source")
+	}
+	if source == nil || source.ID == "" {
+		return nil, errors.New(ctx, "source response is missing an ID")
+	}
+
+	return source, nil
 }
 
 func uploadArchive(ctx context.Context, uploadURL string, archiveReader io.Reader, archiveSize int64) (*http.Response, error) {

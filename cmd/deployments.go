@@ -139,9 +139,10 @@ It is a reference to the code you are deploying, version, commit SHA, etc.`,
 				return nil
 			}
 			archivePath := args.First()
-			gitRef := ""
+			var gitRef *string
 			if args.Len() == 2 {
-				gitRef = args.Slice()[1]
+				ref := args.Slice()[1]
+				gitRef = &ref
 			}
 			currentApp := detect.CurrentApp(ctx, c)
 			utils.CheckForConsent(ctx, currentApp, utils.ConsentTypeContainers)

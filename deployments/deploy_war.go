@@ -23,16 +23,20 @@ type DeployWarRes struct {
 	Deployment *scalingo.Deployment `json:"deployment"`
 }
 
-func DeployWar(ctx context.Context, appName, warPath, gitRef string, opts DeployOpts) error {
-	var warReadStream io.ReadCloser
+func DeployWar(ctx context.Context, appName, warPath string, gitRef *string, opts DeployOpts) error {
+	client, err := config.ScalingoClient(ctx)
+	if err != nil {
+		return errors.Wrap(ctx, err, "get Scalingo client")
+	}
 
+	return deployWar(ctx, client, appName, warPath, gitRef, opts)
+}
+
+func deployWar(ctx context.Context, client *scalingo.Client, appName, warPath string, gitRef *string, opts DeployOpts) error {
+	var warReadStream io.ReadCloser
 	var warSize int64
 	var warFileName string
-
-	c, err := config.ScalingoClient(ctx)
-	if err != nil {
-		return errors.Wrapf(ctx, err, "fail to get Scalingo client")
-	}
+	var err error
 
 	if strings.HasPrefix(warPath, "http://") || strings.HasPrefix(warPath, "https://") {
 		warReadStream, warSize, err = getURLInfo(ctx, warPath)
@@ -63,9 +67,9 @@ func DeployWar(ctx context.Context, appName, warPath, gitRef string, opts Deploy
 	}
 
 	// Get the sources endpoints
-	sources, err := c.SourcesCreate(ctx)
+	source, err := createArchiveSource(ctx, client)
 	if err != nil {
-		return errors.Wrapf(ctx, err, "create WAR deployment source")
+		return errors.Wrap(ctx, err, "prepare WAR upload")
 	}
 
 	archiveBuffer := new(bytes.Buffer)
@@ -85,7 +89,7 @@ func DeployWar(ctx context.Context, appName, warPath, gitRef string, opts Deploy
 	tarWriter.Close()
 	gzWriter.Close()
 
-	res, err := uploadArchive(ctx, sources.UploadURL, archiveBuffer, int64(archiveBuffer.Len()))
+	res, err := uploadArchive(ctx, source.UploadURL, archiveBuffer, int64(archiveBuffer.Len()))
 	if err != nil {
 		return errors.Wrapf(ctx, err, "upload the WAR archive")
 	}
@@ -95,7 +99,7 @@ func DeployWar(ctx context.Context, appName, warPath, gitRef string, opts Deploy
 		return errors.Newf(ctx, "wrong status code after upload: %s", res.Status)
 	}
 
-	return Deploy(ctx, appName, sources.DownloadURL, gitRef, opts)
+	return createDeployment(ctx, client, appName, &scalingo.DeploymentsCreateParams{GitRef: gitRef, SourceID: source.ID}, opts)
 }
 
 func getURLInfo(ctx context.Context, warPath string) (io.ReadCloser, int64, error) {
