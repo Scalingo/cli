@@ -86,8 +86,11 @@ type DeploymentEventDataStatus struct {
 }
 
 type DeploymentsCreateParams struct {
-	GitRef    *string `json:"git_ref"`
-	SourceURL string  `json:"source_url"`
+	GitRef *string `json:"git_ref"`
+	// SourceID is the UUID returned by SourcesCreate. It cannot be used with SourceURL.
+	// The API returns 410 if the source has expired.
+	SourceID  string `json:"source_id,omitempty"`
+	SourceURL string `json:"source_url,omitempty"`
 }
 
 type DeploymentsCreateRes struct {

@@ -3,6 +3,10 @@
 ## To Be Released
 
 * fix(databases): `backups-config --schedule-at` no longer drops the zeros of the hour when a timezone is given (`10 Europe/Paris` was scheduled at 1h)
+
+## 1.55.0
+
+* fix(deploy): use source IDs for uploaded archive and WAR deployments
 * feat(databases): add `database-reset-default-password` to rotate the default database password
 
 ## 1.54.0
