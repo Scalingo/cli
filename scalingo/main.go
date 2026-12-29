@@ -34,7 +34,7 @@ func defaultAction(ctx context.Context, c *cli.Command) error {
 		return nil
 	}
 
-	err := cmd.HelpCommand.Action(ctx, c)
+	err := cli.ShowAppHelp(c)
 	if err != nil {
 		return errors.Wrapf(ctx, err, "help command execution")
 	}
