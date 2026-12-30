@@ -2,6 +2,8 @@
 
 ## To Be Released
 
+* feat(events): format database backup download link issuance with an optional source IP
+
 ## 11.15.1
 
 * fix(events): show the resource ID for default database password resets

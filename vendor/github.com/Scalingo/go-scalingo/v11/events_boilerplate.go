@@ -147,6 +147,10 @@ func (e *EventDatabaseBackupSucceededType) TypeDataPtr() any {
 	return &e.TypeData
 }
 
+func (e *EventDatabaseBackupDownloadLinkIssuedType) TypeDataPtr() any {
+	return &e.TypeData
+}
+
 func (e *EventDatabaseContinuousBackupHealthyType) TypeDataPtr() any {
 	return &e.TypeData
 }

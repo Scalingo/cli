@@ -259,6 +259,36 @@ type EventDatabaseBackupFailedTypeData struct {
 	EventSecurityTypeData
 }
 
+type EventDatabaseBackupDownloadLinkIssuedType struct {
+	Event
+
+	TypeData EventDatabaseBackupDownloadLinkIssuedTypeData `json:"type_data"`
+}
+
+func (ev *EventDatabaseBackupDownloadLinkIssuedType) String() string {
+	data := ev.TypeData
+	database := "database " + data.ResourceID
+	if data.AddonName != "" {
+		database = fmt.Sprintf("addon '%s' (%s)", data.AddonName, data.ResourceID)
+	}
+
+	message := fmt.Sprintf("Download link issued for backup %s of %s", data.BackupID, database)
+	if data.RemoteIP != "" {
+		message += " from " + data.RemoteIP
+	}
+
+	return message
+}
+
+type EventDatabaseBackupDownloadLinkIssuedTypeData struct {
+	EventSecurityTypeData
+
+	AddonUUID  string `json:"addon_uuid"`
+	AddonName  string `json:"addon_name"`
+	ResourceID string `json:"resource_id"`
+	BackupID   string `json:"backup_id"`
+}
+
 // ContinuousBackupStatus is the public status of a database continuous backup
 type ContinuousBackupStatus string
 
