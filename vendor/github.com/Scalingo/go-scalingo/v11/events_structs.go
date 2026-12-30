@@ -110,6 +110,7 @@ const (
 	EventDatabaseRemoveFeature           EventTypeName = "database/remove_feature"
 	EventDatabaseBackupFailed            EventTypeName = "database_backup_failed"
 	EventDatabaseBackupSucceeded         EventTypeName = "database_backup_succeeded"
+	EventDatabaseRestoreRequested        EventTypeName = "database_restore_requested"
 	EventDatabaseContinuousBackupHealthy EventTypeName = "database_continuousbackup_healthy"
 	EventDatabaseContinuousBackupDelayed EventTypeName = "database_continuousbackup_delayed"
 	EventDatabaseContinuousBackupStale   EventTypeName = "database_continuousbackup_stale"

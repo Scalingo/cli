@@ -2,6 +2,8 @@
 
 ## To Be Released
 
+* feat(timeline): show in-place database restore requests with the database and backup IDs
+
 ## 1.55.0
 
 * fix(deploy): use source IDs for uploaded archive and WAR deployments

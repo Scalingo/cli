@@ -216,6 +216,24 @@ type EventDatabaseBackupSucceededTypeData struct {
 	EndedAt      time.Time    `json:"ended_at"`
 }
 
+type EventDatabaseRestoreRequestedType struct {
+	Event
+
+	TypeData EventDatabaseRestoreRequestedTypeData `json:"type_data"`
+}
+
+type EventDatabaseRestoreRequestedTypeData struct {
+	AddonName  string `json:"addon_name"`
+	AddonID    string `json:"addon_id"`
+	ResourceID string `json:"resource_id"`
+	BackupID   string `json:"backup_id"`
+	SourceIP   string `json:"source_ip"`
+}
+
+func (ev *EventDatabaseRestoreRequestedType) String() string {
+	return fmt.Sprintf("Restore requested for database %s using backup %s from %s", ev.TypeData.ResourceID, ev.TypeData.BackupID, ev.TypeData.SourceIP)
+}
+
 type EventDatabaseBackupFailedType struct {
 	Event
 

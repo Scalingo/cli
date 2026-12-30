@@ -2,6 +2,8 @@
 
 ## To Be Released
 
+* feat(events): support `database_restore_requested`
+
 ## 11.15.0
 
 * feat(deployments): support deploying uploaded archives with `DeploymentsCreateParams.SourceID`
