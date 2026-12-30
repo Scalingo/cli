@@ -22,7 +22,7 @@ func TestDisplayTimelineDatabaseRestoreRequested(t *testing.T) {
    "type_data": {
      "addon_name": "PostgreSQL", "addon_id": "addon-123",
      "resource_id": "db-456", "backup_id": "backup-789",
-     "source_ip": "192.0.2.1"
+     "remote_ip": "192.0.2.1"
    }
  }`), &event)
 	require.NoError(t, err)
