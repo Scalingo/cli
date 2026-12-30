@@ -733,10 +733,9 @@ func (ev *EventStartRegionMigrationType) String() string {
 }
 
 type EventDatabaseDefaultPasswordResetTypeData struct {
-	ResourceID string `json:"resource_id"`
 	AddonID    string `json:"addon_id"`
 	AddonName  string `json:"addon_name"`
-	DatabaseID string `json:"database_id"`
+	ResourceID string `json:"resource_id"`
 }
 
 type EventDatabaseDefaultPasswordResetType struct {
