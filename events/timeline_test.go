@@ -48,7 +48,7 @@ func TestDisplayTimelineDatabaseBackupRestoreRequested(t *testing.T) {
 			require.NoError(t, err)
 			line := string(data)
 			require.Contains(t, line, "Database Backup Restore Requested")
-			require.Contains(t, line, "Restore requested for database db-456 using backup backup-789 from 192.0.2.1")
+			require.Contains(t, line, "Restore requested for PostgreSQL database db-456 using backup backup-789 from 192.0.2.1")
 			require.Equal(t, 1, strings.Count(line, "alice@example.com"))
 			require.Contains(t, line, "<alice (alice@example.com)>")
 			require.Contains(t, line, "Dec 30 2026 10:00:00")
