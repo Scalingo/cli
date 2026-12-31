@@ -2,6 +2,8 @@
 
 ## To Be Released
 
+* fix(events): show the resource ID for default database password resets in the timeline
+
 ## 1.55.0
 
 * fix(deploy): use source IDs for uploaded archive and WAR deployments
