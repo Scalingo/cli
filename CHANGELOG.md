@@ -3,6 +3,7 @@
 ## To Be Released
 
 * fix(cli): return a nonzero exit status for unknown commands
+* fix(events): show the resource ID for default database password resets in the timeline
 
 ## 1.55.0
 
