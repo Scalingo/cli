@@ -2,7 +2,7 @@
 
 ## To Be Released
 
-* feat(events): support `database_restore_requested`
+* feat(events): support `database_backup_restore_requested`
 
 ## 11.15.0
 

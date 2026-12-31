@@ -146,7 +146,7 @@ func (e *EventDatabaseBackupSucceededType) TypeDataPtr() any {
 	return &e.TypeData
 }
 
-func (e *EventDatabaseRestoreRequestedType) TypeDataPtr() any {
+func (e *EventDatabaseBackupRestoreRequestedType) TypeDataPtr() any {
 	return &e.TypeData
 }
 

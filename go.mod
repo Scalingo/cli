@@ -4,7 +4,7 @@ go 1.27.3
 
 require (
 	charm.land/huh/v2 v2.0.3
-	github.com/Scalingo/go-scalingo/v11 v11.15.1-0.20261230153425-768fb1d334ef
+	github.com/Scalingo/go-scalingo/v11 v11.15.1-0.20261231093058-67a0c3d257c8
 	github.com/Scalingo/go-utils/errors/v3 v3.2.1
 	github.com/Scalingo/go-utils/logger v1.13.0
 	github.com/Scalingo/go-utils/pagination v1.2.0

@@ -84,8 +84,8 @@ func (pev *Event) Specialize() DetailedEvent {
 		e = &EventDatabaseBackupFailedType{Event: ev}
 	case EventDatabaseBackupSucceeded:
 		e = &EventDatabaseBackupSucceededType{Event: ev}
-	case EventDatabaseRestoreRequested:
-		e = &EventDatabaseRestoreRequestedType{Event: ev}
+	case EventDatabaseBackupRestoreRequested:
+		e = &EventDatabaseBackupRestoreRequestedType{Event: ev}
 	case EventDatabaseContinuousBackupHealthy:
 		e = &EventDatabaseContinuousBackupHealthyType{Event: ev}
 	case EventDatabaseContinuousBackupDelayed:
