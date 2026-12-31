@@ -2,6 +2,7 @@
 
 ## To Be Released
 
+* feat(events): display database backup download link issuance and its source IP in the timeline
 * fix(events): show the resource ID for default database password resets in the timeline
 
 ## 1.55.0
