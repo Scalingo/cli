@@ -20,7 +20,7 @@ func TestDisplayTimelineDatabaseBackupRestoreRequested(t *testing.T) {
    "user": {"username": "alice", "email": "alice@example.com"},
    "created_at": "2026-12-30T10:00:00Z",
    "type_data": {
-     "addon_name": "PostgreSQL", "addon_id": "addon-123",
+     "addon_name": "PostgreSQL", "addon_uuid": "addon-123",
      "resource_id": "db-456", "backup_id": "backup-789",
      "remote_ip": "192.0.2.1"
    }

@@ -45,8 +45,9 @@ If you need an implementation example, you can take a look at the [Scalingo CLI 
 
 A couple of files must be updated when adding support for a new event type. For
 instance if your event type is named `my_event`:
-* `events_struct.go`:
+* `events_structs.go`:
     * Add the `EventMyEvent` constant
+* `events_structs.go` or `events_addon.go`:
     * Add the `EventMyEventTypeData` structure
     * Add `EventMyEventType` structure which embeds a field `TypeData` of the
         type `EventMyEventTypeData`.

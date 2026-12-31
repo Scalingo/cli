@@ -226,13 +226,18 @@ type EventDatabaseBackupRestoreRequestedTypeData struct {
 	EventSecurityTypeData
 
 	AddonName  string `json:"addon_name"`
-	AddonID    string `json:"addon_id"`
+	AddonUUID  string `json:"addon_uuid"`
 	ResourceID string `json:"resource_id"`
 	BackupID   string `json:"backup_id"`
 }
 
 func (ev *EventDatabaseBackupRestoreRequestedType) String() string {
-	return fmt.Sprintf("Restore requested for database %s using backup %s from %s", ev.TypeData.ResourceID, ev.TypeData.BackupID, ev.TypeData.RemoteIP)
+	message := fmt.Sprintf("Restore requested for database %s using backup %s", ev.TypeData.ResourceID, ev.TypeData.BackupID)
+	if ev.TypeData.RemoteIP != "" {
+		message += " from " + ev.TypeData.RemoteIP
+	}
+
+	return message
 }
 
 type EventDatabaseBackupFailedType struct {

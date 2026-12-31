@@ -736,7 +736,7 @@ func (ev *EventStartRegionMigrationType) String() string {
 type EventDatabaseDefaultPasswordResetTypeData struct {
 	AddonID    string `json:"addon_id"`
 	AddonName  string `json:"addon_name"`
-	DatabaseID string `json:"database_id"`
+	ResourceID string `json:"resource_id"`
 }
 
 type EventDatabaseDefaultPasswordResetType struct {
@@ -746,7 +746,7 @@ type EventDatabaseDefaultPasswordResetType struct {
 }
 
 func (ev *EventDatabaseDefaultPasswordResetType) String() string {
-	return fmt.Sprintf("Default password reset for %s database %s", ev.TypeData.AddonName, ev.TypeData.DatabaseID)
+	return fmt.Sprintf("Default password reset for %s database %s", ev.TypeData.AddonName, ev.TypeData.ResourceID)
 }
 
 type EventRedisToValkeyMigrationCompletedTypeData struct {
