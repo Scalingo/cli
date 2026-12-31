@@ -2,7 +2,6 @@ package scalingo
 
 // Do not edit, generated with 'go generate'
 
-
 func (e *EventNewUserType) TypeDataPtr() any {
 	return &e.TypeData
 }
@@ -144,6 +143,10 @@ func (e *EventDatabaseBackupFailedType) TypeDataPtr() any {
 }
 
 func (e *EventDatabaseBackupSucceededType) TypeDataPtr() any {
+	return &e.TypeData
+}
+
+func (e *EventDatabaseBackupRestoreRequestedType) TypeDataPtr() any {
 	return &e.TypeData
 }
 

@@ -2,6 +2,9 @@
 
 ## To Be Released
 
+* feat(events): support `database_backup_restore_requested`
+* fix(events): show the resource ID for default database password resets
+
 ## 11.15.0
 
 * feat(deployments): support deploying uploaded archives with `DeploymentsCreateParams.SourceID`
