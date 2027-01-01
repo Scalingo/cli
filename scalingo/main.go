@@ -41,6 +41,10 @@ func defaultAction(ctx context.Context, c *cli.Command) error {
 
 	cmd.ShowSuggestions(c)
 
+	if c.Args().Present() {
+		return fmt.Errorf("unknown command %q", c.Args().First())
+	}
+
 	return nil
 }
 
