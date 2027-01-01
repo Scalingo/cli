@@ -2,6 +2,10 @@
 
 ## To Be Released
 
+## 11.15.1
+
+* fix(events): show the resource ID for default database password resets
+
 ## 11.15.0
 
 * feat(deployments): support deploying uploaded archives with `DeploymentsCreateParams.SourceID`

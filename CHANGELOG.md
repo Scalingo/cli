@@ -2,6 +2,7 @@
 
 ## To Be Released
 
+* fix(events): show the resource ID for default database password resets in the timeline
 * fix(databases): `backups-config --schedule-at` no longer drops the zeros of the hour when a timezone is given (`10 Europe/Paris` was scheduled at 1h)
 
 ## 1.55.0

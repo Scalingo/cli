@@ -1,4 +1,4 @@
-# Go client for Scalingo API v11.15.0
+# Go client for Scalingo API v11.15.1
 
 This repository is the Go client for the [Scalingo APIs](https://developers.scalingo.com/).
 
@@ -45,8 +45,9 @@ If you need an implementation example, you can take a look at the [Scalingo CLI 
 
 A couple of files must be updated when adding support for a new event type. For
 instance if your event type is named `my_event`:
-* `events_struct.go`:
+* `events_structs.go`:
     * Add the `EventMyEvent` constant
+* `events_structs.go` or `events_addon.go`:
     * Add the `EventMyEventTypeData` structure
     * Add `EventMyEventType` structure which embeds a field `TypeData` of the
         type `EventMyEventTypeData`.
@@ -81,7 +82,7 @@ Bump new version number in:
 Commit, tag and create a new release:
 
 ```sh
-version="11.15.0"
+version="11.15.1"
 
 git switch --create release/${version}
 git add CHANGELOG.md README.md version.go

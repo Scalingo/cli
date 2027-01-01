@@ -40,6 +40,10 @@ const (
 	ErrEmptyTermName Error = "empty term name"
 	// ErrFileNotFound is the file not found error.
 	ErrFileNotFound Error = "file not found"
+	// ErrInvalidUse is the error for a "use" or "tc" capability in a source
+	// file that names an entry that is not in the file, or that includes
+	// itself.
+	ErrInvalidUse Error = "invalid use"
 	// ErrInvalidTermProgramVersion is the invalid TERM_PROGRAM_VERSION error.
 	ErrInvalidTermProgramVersion Error = "invalid TERM_PROGRAM_VERSION"
 )
@@ -242,12 +246,7 @@ func Open(dir, name string) (*Terminfo, error) {
 	}
 	// save original file name
 	ti.File = filename
-	// add to cache
-	termCache.Lock()
-	for _, n := range ti.Names {
-		termCache.db[n] = ti
-	}
-	termCache.Unlock()
+	addToCache(ti)
 	return ti, nil
 }
 

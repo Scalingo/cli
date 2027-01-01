@@ -1,6 +1,7 @@
 package ll
 
 import (
+	"context"
 	"sync/atomic"
 	"time"
 
@@ -408,13 +409,45 @@ func Clear() *Logger {
 	return defaultLogger.Clear()
 }
 
-// CanLog checks if a log at the given level would be emitted by the default logger.
-// It considers enablement, log level, namespaces, sampling, and rate limits.
-// Thread-safe via the Logger’s shouldLog method.
+// Call runs fn with the default logger when logging is active.
+// It is thread-safe.
 // Example:
 //
-//	ll.Level(lx.LevelWarn)
-//	canLog := ll.CanLog(lx.LevelInfo) // false
+//	ll.Call(func(l *Logger) {
+//	    l.Debug("block with the default logger")
+//	})
+func Call(fn func(*Logger)) {
+	defaultLogger.Call(fn)
+}
+
+// CallCtx runs fn with a default-logger child derived from ctx when logging is
+// active, attaching the extracted context fields to the entries logged inside.
+// Example:
+//
+//	ll.CallCtx(ctx, func(l *Logger) {
+//	    l.Info("handled")
+//	})
+func CallCtx(ctx context.Context, fn func(*Logger)) {
+	defaultLogger.CallCtx(ctx, fn)
+}
+
+// CallFn runs fn when logging is active, without handing over a logger.
+// Example:
+//
+//	ll.CallFn(func() {
+//	    ll.Debug("block using the package-level logger")
+//	})
+func CallFn(fn func()) {
+	defaultLogger.CallFn(fn)
+}
+
+// CanLog checks if a log at the given level would be emitted by the default logger.
+// It considers the global switch, enablement, the level threshold, and namespace rules.
+// Middleware such as sampling or rate limiting runs later and can still drop the entry.
+// Example:
+//
+//	ll.Level(lx.LevelInfo)
+//	canLog := ll.CanLog(lx.LevelDebug) // false
 func CanLog(level lx.LevelType) bool {
 	return defaultLogger.CanLog(level)
 }
@@ -459,6 +492,15 @@ func Printf(format string, args ...any) {
 	defaultLogger.Printf(format, args...)
 }
 
+// Report builds the message lazily and logs it at level on the default logger.
+// fn is not called when the level is filtered out.
+// Example:
+//
+//	ll.Report(lx.LevelDebug, func() string { return snapshot() })
+func Report(level lx.LevelType, fn func() string) {
+	defaultLogger.Report(level, fn)
+}
+
 // Len returns the total number of log entries sent to the handler by the default logger.
 // It provides thread-safe access to the entries counter using atomic operations.
 // Example:
@@ -499,6 +541,18 @@ func Measure(fns ...func()) time.Duration {
 //	})
 func Labels(names ...string) *Logger {
 	return defaultLogger.Labels(names...)
+}
+
+// Lazy defers evaluation of a value until a handler renders it.
+// The result implements fmt.Stringer and json.Marshaler.
+// Example:
+//
+//	logger.Debugf("snapshot: %v", ll.Lazy(snapshot))
+func Lazy[T any](fn func() T) lx.Lazy {
+	if fn == nil {
+		return lx.Lazy{}
+	}
+	return lx.NewLazy(func() any { return fn() })
 }
 
 // Since creates a timer that will log the duration when completed
@@ -714,4 +768,39 @@ func Apply(opts ...Option) *Logger {
 
 func Toggle(v bool) *Logger {
 	return defaultLogger.Toggle(v)
+}
+
+// Log logs a message at an arbitrary level using the default logger.
+// Example:
+//
+//	ll.Log(lx.LevelWarn, "disk", "almost full")
+func Log(level lx.LevelType, args ...any) {
+	defaultLogger.Log(level, args...)
+}
+
+// Logf logs a formatted message at an arbitrary level using the default logger.
+// Example:
+//
+//	ll.Logf(lx.LevelError, "%d requests failed", n)
+func Logf(level lx.LevelType, format string, args ...any) {
+	defaultLogger.Logf(level, format, args...)
+}
+
+// Ctx derives a logger from the default logger carrying fields extracted from ctx
+// (see WithContextExtractor).
+// Example:
+//
+//	ll.Ctx(r.Context()).Info("handled")
+func Ctx(ctx context.Context) *Logger {
+	return defaultLogger.Ctx(ctx)
+}
+
+// Flush flushes buffered handlers attached to the default logger.
+func Flush() error {
+	return defaultLogger.Flush()
+}
+
+// Close flushes and closes handlers attached to the default logger.
+func Close() error {
+	return defaultLogger.Close()
 }
