@@ -66,6 +66,30 @@ func TestParseScheduleAtFlag(t *testing.T) {
 			expectedHour: 4,
 			expectedLoc:  "Europe/Paris",
 		},
+		"hour ending with a zero": {
+			flag:         "10 Europe/Paris",
+			expectedHour: 10,
+			expectedLoc:  "Europe/Paris",
+		},
+		"hour ending with a zero and minutes": {
+			flag:         "20:00 UTC",
+			expectedHour: 20,
+			expectedLoc:  "UTC",
+		},
+		"midnight": {
+			flag:         "00:00 UTC",
+			expectedHour: 0,
+			expectedLoc:  "UTC",
+		},
+		"hour with a leading zero": {
+			flag:         "04h00 UTC",
+			expectedHour: 4,
+			expectedLoc:  "UTC",
+		},
+		"hour out of range": {
+			flag:          "30 UTC",
+			expectedError: "schedule-at=first field must be a digit representing the hour",
+		},
 		"invalid flag (1)": {
 			flag:          "invalid",
 			expectedError: "schedule-at=only contains two space-separated fields",
