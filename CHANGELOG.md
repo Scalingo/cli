@@ -2,6 +2,7 @@
 
 ## To Be Released
 
+* fix(install): show changelogs since the previously installed version
 * fix(events): show the resource ID for default database password resets in the timeline
 
 ## 1.55.0

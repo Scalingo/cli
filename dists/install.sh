@@ -175,16 +175,17 @@ main() {
   target_dir="${target_dir:-$default_target_dir}"
   target="$target_dir/scalingo"
 
-  if [ -x "$target" ] && [ -z "$yes_to_overwrite" ] ; then
+  if [ -x "$target" ] ; then
     export DISABLE_UPDATE_CHECKER=true
     # Use cut's short parameter to be compatible with MacOS: https://ss64.com/osx/cut.html
-    new_version=$($exe_path --version | cut -d' ' -f3)
+    new_version=$("$exe_path" --version | cut -d' ' -f3)
     old_version=$("$target" --version | cut -d' ' -f3)
-    warn "Scalingo client is already installed (version ${old_version})\n"
-
-    if ! ask "Do you want to replace it with version ${new_version}?"  ; then
-      status "Aborting...\n"
-      exit 1
+    if [ -z "$yes_to_overwrite" ] ; then
+      warn "Scalingo client is already installed (version ${old_version})\n"
+      if ! ask "Do you want to replace it with version ${new_version}?"  ; then
+        status "Aborting...\n"
+        exit 1
+      fi
     fi
   fi
 
@@ -209,7 +210,15 @@ main() {
     error "Fail to install Scalingo client (return $rc)\n"
   else
     status "Installation completed, the command 'scalingo' is available.\n"
-    status "Here's what's new in this version:\n\n$(scalingo changelog)\n"
+    export DISABLE_UPDATE_CHECKER=true
+    status "Here's what's new:\n\n"
+    if [ -n "$old_version" ] && [ -n "$new_version" ]; then
+      if ! "$target" changelog --since "$old_version" --to "$new_version"; then
+        "$target" changelog || true
+      fi
+    else
+      "$target" changelog || true
+    fi
   fi
 }
 
